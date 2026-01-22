@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Classical Chords | 吉他和弦练习</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+
+--bg-color: #F4F1EA;
+
+--ink-color: #2B2B2B;
+
+--gold-accent: #C5A059;
+
+--gold-dim: #D4C5A5;
+
+--font-display: 'Cinzel', serif;
+
+--font-body: 'Cormorant Garamond', serif;
+
+}
+
+  
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+  
+
+body {
+
+background-color: var(--bg-color);
+
+color: var(--ink-color);
+
+font-family: var(--font-body);
+
+height: 100vh;
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+justify-content: center;
+
+overflow: hidden;
+
+}
+
+  
+
+.frame-border {
+
+position: absolute;
+
+top: 20px; bottom: 20px; left: 20px; right: 20px;
+
+border: 2px solid var(--gold-accent);
+
+pointer-events: none;
+
+z-index: 0;
+
+}
+
+.frame-border::after {
+
+content: '';
+
+position: absolute;
+
+top: 4px; bottom: 4px; left: 4px; right: 4px;
+
+border: 1px solid var(--gold-dim);
+
+}
+
+  
+
+.maestro-container {
+
+z-index: 1;
+
+text-align: center;
+
+width: 100%;
+
+max-width: 700px;
+
+position: relative;
+
+padding: 0 20px;
+
+}
+
+  
+
+h1 {
+
+font-family: var(--font-display);
+
+font-weight: 700;
+
+font-size: 1.5rem;
+
+letter-spacing: 0.2em;
+
+color: var(--gold-accent);
+
+margin-bottom: 1rem;
+
+text-transform: uppercase;
+
+}
+
+  
+
+.back-link {
+
+position: absolute;
+
+top: 30px;
+
+left: 30px;
+
+font-family: var(--font-body);
+
+font-size: 0.9rem;
+
+color: var(--gold-accent);
+
+text-decoration: none;
+
+border: 1px solid var(--gold-accent);
+
+padding: 8px 20px;
+
+transition: all 0.3s;
+
+z-index: 10;
+
+}
+
+.back-link:hover {
+
+background: var(--ink-color);
+
+color: var(--bg-color);
+
+}
+
+  
+
+.control-panel {
+
+display: flex;
+
+flex-direction: column;
+
+gap: 15px;
+
+margin-bottom: 1.5rem;
+
+align-items: center;
+
+}
+
+  
+
+.mode-selectors {
+
+display: flex;
+
+justify-content: center;
+
+gap: 10px;
+
+flex-wrap: wrap;
+
+align-items: center;
+
+}
+
+  
+
+.custom-chord-panel {
+
+display: none;
+
+flex-direction: column;
+
+gap: 15px;
+
+align-items: center;
+
+margin-top: 10px;
+
+padding: 20px;
+
+border: 1px solid var(--gold-dim);
+
+}
+
+  
+
+.custom-chord-panel.active {
+
+display: flex;
+
+}
+
+  
+
+.chord-library {
+
+display: flex;
+
+gap: 8px;
+
+flex-wrap: wrap;
+
+justify-content: center;
+
+max-width: 600px;
+
+}
+
+  
+
+.chord-option {
+
+background: transparent;
+
+border: 1px solid var(--gold-accent);
+
+color: var(--gold-accent);
+
+padding: 8px 16px;
+
+font-family: var(--font-body);
+
+font-size: 0.95rem;
+
+cursor: pointer;
+
+transition: all 0.3s ease;
+
+}
+
+  
+
+.chord-option:hover {
+
+background: var(--gold-accent);
+
+color: var(--bg-color);
+
+}
+
+  
+
+.divider-line {
+
+width: 100%;
+
+height: 1px;
+
+background: var(--gold-dim);
+
+margin: 5px 0;
+
+}
+
+  
+
+.custom-input-section {
+
+display: flex;
+
+gap: 10px;
+
+align-items: center;
+
+}
+
+  
+
+.custom-input-label {
+
+font-family: var(--font-body);
+
+font-size: 0.9rem;
+
+color: var(--gold-accent);
+
+font-style: italic;
+
+}
+
+  
+
+input[type="text"] {
+
+appearance: none;
+
+background-color: transparent;
+
+border: 1px solid var(--gold-accent);
+
+color: var(--ink-color);
+
+padding: 6px 12px;
+
+font-family: var(--font-body);
+
+font-size: 0.9rem;
+
+font-weight: 600;
+
+text-align: center;
+
+width: 60px;
+
+}
+
+  
+
+input[type="text"]:focus {
+
+outline: none;
+
+background-color: rgba(197, 160, 89, 0.1);
+
+}
+
+  
+
+.add-custom-btn {
+
+background: transparent;
+
+border: 1px solid var(--gold-accent);
+
+color: var(--gold-accent);
+
+padding: 6px 20px;
+
+font-family: var(--font-display);
+
+font-size: 0.8rem;
+
+letter-spacing: 0.1em;
+
+cursor: pointer;
+
+transition: all 0.3s ease;
+
+}
+
+  
+
+.add-custom-btn:hover {
+
+background: var(--gold-accent);
+
+color: var(--bg-color);
+
+}
+
+  
+
+.selected-chords-section {
+
+width: 100%;
+
+display: flex;
+
+flex-direction: column;
+
+gap: 10px;
+
+align-items: center;
+
+}
+
+  
+
+.section-title {
+
+font-family: var(--font-display);
+
+font-size: 0.9rem;
+
+letter-spacing: 0.1em;
+
+color: var(--gold-accent);
+
+text-transform: uppercase;
+
+}
+
+  
+
+.selected-chords-list {
+
+display: flex;
+
+gap: 8px;
+
+flex-wrap: wrap;
+
+justify-content: center;
+
+min-height: 40px;
+
+}
+
+  
+
+.selected-chord-tag {
+
+background: var(--ink-color);
+
+border: 1px solid var(--ink-color);
+
+color: var(--bg-color);
+
+padding: 6px 14px;
+
+font-family: var(--font-body);
+
+font-size: 0.95rem;
+
+display: flex;
+
+align-items: center;
+
+gap: 8px;
+
+}
+
+  
+
+.remove-chord {
+
+cursor: pointer;
+
+font-weight: bold;
+
+opacity: 0.7;
+
+transition: opacity 0.2s;
+
+}
+
+  
+
+.remove-chord:hover {
+
+opacity: 1;
+
+}
+
+select {
+
+appearance: none;
+
+background-color: transparent;
+
+border: 1px solid var(--gold-accent);
+
+color: var(--ink-color);
+
+padding: 8px 15px;
+
+font-family: var(--font-body);
+
+font-size: 1rem;
+
+font-weight: 600;
+
+cursor: pointer;
+
+text-align: center;
+
+min-width: 120px;
+
+background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A059' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+
+background-repeat: no-repeat;
+
+background-position: right 8px center;
+
+background-size: 12px;
+
+padding-right: 25px;
+
+}
+
+  
+
+select:focus {
+
+outline: none;
+
+background-color: rgba(197, 160, 89, 0.1);
+
+}
+
+  
+
+.stage {
+
+position: relative;
+
+min-height: 320px;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: center;
+
+align-items: center;
+
+margin-bottom: 1rem;
+
+}
+
+  
+
+#idleState {
+
+position: absolute;
+
+transition: opacity 0.3s;
+
+}
+
+  
+
+#playState {
+
+width: 100%;
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+gap: 20px;
+
+opacity: 0;
+
+pointer-events: none;
+
+transition: opacity 0.5s;
+
+position: absolute;
+
+}
+
+#playState.active {
+
+opacity: 1;
+
+pointer-events: auto;
+
+position: relative;
+
+}
+
+  
+
+.chord-diagram {
+
+width: 220px;
+
+height: 260px;
+
+position: relative;
+
+margin: 0 auto;
+
+}
+
+  
+
+.diagram-grid {
+
+width: 100%;
+
+height: 100%;
+
+position: relative;
+
+background: transparent;
+
+}
+
+  
+
+.diagram-grid::before {
+
+content: '';
+
+position: absolute;
+
+top: 0;
+
+left: 0;
+
+right: 0;
+
+height: 4px;
+
+background: var(--ink-color);
+
+z-index: 1;
+
+}
+
+  
+
+.diagram-strings {
+
+position: absolute;
+
+top: 0;
+
+bottom: 0;
+
+left: 0;
+
+right: 0;
+
+display: flex;
+
+justify-content: space-between;
+
+z-index: 2;
+
+}
+
+  
+
+.diagram-string {
+
+width: 2px;
+
+height: 100%;
+
+background: var(--gold-dim);
+
+}
+
+  
+
+.diagram-frets {
+
+position: absolute;
+
+top: 0;
+
+bottom: 0;
+
+left: 0;
+
+right: 0;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: space-between;
+
+padding-top: 4px;
+
+z-index: 0;
+
+}
+
+  
+
+.diagram-fret {
+
+width: 100%;
+
+height: 2px;
+
+background: var(--gold-dim);
+
+}
+
+  
+
+.finger-dot {
+
+position: absolute;
+
+width: 24px;
+
+height: 24px;
+
+background: var(--ink-color);
+
+border-radius: 50%;
+
+transform: translate(-50%, -50%);
+
+box-shadow: 0 0 10px var(--gold-accent);
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+font-family: var(--font-display);
+
+font-size: 0.7rem;
+
+color: var(--bg-color);
+
+z-index: 10;
+
+}
+
+  
+
+.string-status {
+
+position: absolute;
+
+top: -25px;
+
+width: 100%;
+
+display: flex;
+
+justify-content: space-around;
+
+font-family: var(--font-body);
+
+font-size: 1rem;
+
+color: var(--gold-accent);
+
+}
+
+  
+
+.string-marker {
+
+width: 20px;
+
+text-align: center;
+
+}
+
+  
+
+.chord-info {
+
+text-align: center;
+
+}
+
+  
+
+.chord-name {
+
+font-family: var(--font-display);
+
+font-size: 3rem;
+
+color: var(--ink-color);
+
+margin-bottom: 0.5rem;
+
+}
+
+  
+
+.chord-desc {
+
+font-family: var(--font-body);
+
+font-size: 1.2rem;
+
+font-style: italic;
+
+color: var(--gold-accent);
+
+}
+
+  
+
+.controls {
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+gap: 15px;
+
+margin-top: 10px;
+
+}
+
+  
+
+.bpm-wrapper {
+
+display: flex;
+
+align-items: center;
+
+gap: 15px;
+
+font-family: var(--font-display);
+
+}
+
+  
+
+input[type=range] {
+
+-webkit-appearance: none;
+
+width: 200px;
+
+background: transparent;
+
+}
+
+input[type=range]::-webkit-slider-thumb {
+
+-webkit-appearance: none;
+
+height: 16px;
+
+width: 16px;
+
+border-radius: 50%;
+
+background: var(--ink-color);
+
+border: 2px solid var(--gold-accent);
+
+cursor: pointer;
+
+margin-top: -7px;
+
+transition: box-shadow 0.2s;
+
+}
+
+input[type=range]:active::-webkit-slider-thumb {
+
+box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.3);
+
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+
+width: 100%;
+
+height: 2px;
+
+background: var(--gold-dim);
+
+}
+
+  
+
+.btn {
+
+background: transparent;
+
+border: 1px solid var(--ink-color);
+
+color: var(--ink-color);
+
+padding: 12px 40px;
+
+font-family: var(--font-display);
+
+font-size: 1rem;
+
+letter-spacing: 0.1em;
+
+cursor: pointer;
+
+transition: all 0.3s ease;
+
+}
+
+.btn:hover {
+
+background: var(--ink-color);
+
+color: var(--bg-color);
+
+}
+
+  
+
+.status-text {
+
+font-size: 0.9rem;
+
+font-style: italic;
+
+opacity: 0.6;
+
+}
+
+  
+
+.main-display {
+
+font-family: var(--font-display);
+
+font-size: 3rem;
+
+color: var(--ink-color);
+
+}
+
+  
+
+.note-display {
+
+font-size: 1.2rem;
+
+font-style: italic;
+
+color: var(--gold-accent);
+
+margin-top: 5px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+  
+
+<div class="frame-border"></div>
+
+<a href="index.html" class="back-link">← BACK</a>
+
+  
+
+<div class="maestro-container">
+
+<h1>Chord Etude</h1>
+
+  
+
+<div class="control-panel">
+
+<div class="mode-selectors">
+
+<select id="progressionSelect">
+
+<option value="basic">Basic (C-Am-F-G)</option>
+
+<option value="pop">Pop (C-G-Am-F)</option>
+
+<option value="blues">Blues (A-D-E)</option>
+
+<option value="folk">Folk (G-Em-C-D)</option>
+
+<option value="custom">Custom (自定义)</option>
+
+</select>
+
+</div>
+
+  
+
+<div class="custom-chord-panel" id="customChordPanel">
+
+<div class="chord-library" id="chordLibrary"></div>
+
+<div class="divider-line"></div>
+
+<div class="custom-input-section">
+
+<span class="custom-input-label">Or Enter Custom:</span>
+
+<input type="text" id="customChordInput" placeholder="Dm7">
+
+<button class="add-custom-btn" id="addCustomBtn">ADD</button>
+
+</div>
+
+  
+
+<div class="divider-line"></div>
+
+  
+
+<div class="selected-chords-section">
+
+<span class="section-title">Selected Progression</span>
+
+<div class="selected-chords-list" id="selectedChordsList"></div>
+
+</div>
+
+</div>
+
+</div>
+
+  
+
+<div class="stage">
+
+<div id="idleState">
+
+<div class="main-display">Ready</div>
+
+<div class="note-display">Select Progression & Start</div>
+
+</div>
+
+  
+
+<div id="playState">
+
+<div class="chord-diagram">
+
+<div class="string-status" id="stringStatus"></div>
+
+<div class="diagram-grid" id="diagramGrid">
+
+<div class="diagram-strings">
+
+<div class="diagram-string"></div>
+
+<div class="diagram-string"></div>
+
+<div class="diagram-string"></div>
+
+<div class="diagram-string"></div>
+
+<div class="diagram-string"></div>
+
+<div class="diagram-string"></div>
+
+</div>
+
+<div class="diagram-frets">
+
+<div class="diagram-fret"></div>
+
+<div class="diagram-fret"></div>
+
+<div class="diagram-fret"></div>
+
+<div class="diagram-fret"></div>
+
+<div class="diagram-fret"></div>
+
+</div>
+
+</div>
+
+</div>
+
+  
+
+<div class="chord-info">
+
+<div class="chord-name" id="chordName">C</div>
+
+<div class="chord-desc" id="chordDesc">C Major</div>
+
+</div>
+
+</div>
+
+</div>
+
+  
+
+<div class="controls">
+
+<div class="bpm-wrapper">
+
+<span style="font-size: 0.8rem; letter-spacing: 0.1em;">LARGO</span>
+
+<input type="range" id="bpmSlider" min="30" max="120" value="60">
+
+<span style="font-size: 0.8rem; letter-spacing: 0.1em;">PRESTO</span>
+
+</div>
+
+<div class="status-text">Tempo: <span id="bpmDisplay">60</span> BPM</div>
+
+<button class="btn" id="toggleBtn">START</button>
+
+</div>
+
+</div>
+
+  
+
+<script>
+
+// 和弦数据库
+
+const CHORD_DATABASE = {
+
+'C': { name: 'C', fullName: 'C Major', strings: ['x', '3', '2', '0', '1', '0'], fingers: [0, 3, 2, 0, 1, 0] },
+
+'D': { name: 'D', fullName: 'D Major', strings: ['x', 'x', '0', '2', '3', '2'], fingers: [0, 0, 0, 1, 3, 2] },
+
+'E': { name: 'E', fullName: 'E Major', strings: ['0', '2', '2', '1', '0', '0'], fingers: [0, 2, 3, 1, 0, 0] },
+
+'F': { name: 'F', fullName: 'F Major', strings: ['1', '3', '3', '2', '1', '1'], fingers: [1, 3, 4, 2, 1, 1] },
+
+'G': { name: 'G', fullName: 'G Major', strings: ['3', '2', '0', '0', '0', '3'], fingers: [2, 1, 0, 0, 0, 3] },
+
+'A': { name: 'A', fullName: 'A Major', strings: ['x', '0', '2', '2', '2', '0'], fingers: [0, 0, 1, 2, 3, 0] },
+
+'B': { name: 'B', fullName: 'B Major', strings: ['x', '2', '4', '4', '4', '2'], fingers: [0, 1, 3, 3, 3, 1] },
+
+'Am': { name: 'Am', fullName: 'A Minor', strings: ['x', '0', '2', '2', '1', '0'], fingers: [0, 0, 2, 3, 1, 0] },
+
+'Dm': { name: 'Dm', fullName: 'D Minor', strings: ['x', 'x', '0', '2', '3', '1'], fingers: [0, 0, 0, 2, 3, 1] },
+
+'Em': { name: 'Em', fullName: 'E Minor', strings: ['0', '2', '2', '0', '0', '0'], fingers: [0, 2, 3, 0, 0, 0] },
+
+'Fm': { name: 'Fm', fullName: 'F Minor', strings: ['1', '3', '3', '1', '1', '1'], fingers: [1, 3, 4, 1, 1, 1] },
+
+'Gm': { name: 'Gm', fullName: 'G Minor', strings: ['3', '5', '5', '3', '3', '3'], fingers: [1, 3, 4, 1, 1, 1] },
+
+'C7': { name: 'C7', fullName: 'C Dominant 7', strings: ['x', '3', '2', '3', '1', '0'], fingers: [0, 3, 2, 4, 1, 0] },
+
+'D7': { name: 'D7', fullName: 'D Dominant 7', strings: ['x', 'x', '0', '2', '1', '2'], fingers: [0, 0, 0, 2, 1, 3] },
+
+'E7': { name: 'E7', fullName: 'E Dominant 7', strings: ['0', '2', '0', '1', '0', '0'], fingers: [0, 2, 0, 1, 0, 0] },
+
+'G7': { name: 'G7', fullName: 'G Dominant 7', strings: ['3', '2', '0', '0', '0', '1'], fingers: [3, 2, 0, 0, 0, 1] },
+
+'A7': { name: 'A7', fullName: 'A Dominant 7', strings: ['x', '0', '2', '0', '2', '0'], fingers: [0, 0, 2, 0, 3, 0] }
+
+};
+
+  
+
+const COMMON_CHORDS = ['C', 'D', 'E', 'F', 'G', 'A', 'Am', 'Dm', 'Em', 'C7', 'D7', 'E7', 'G7', 'A7'];
+
+  
+
+const PROGRESSIONS = {
+
+'basic': ['C', 'Am', 'F', 'G'],
+
+'pop': ['C', 'G', 'Am', 'F'],
+
+'blues': ['A', 'D', 'E'],
+
+'folk': ['G', 'Em', 'C', 'D'],
+
+'custom': []
+
+};
+
+  
+
+let customChords = [];
+
+  
+
+let audioCtx = null;
+
+let isPlaying = false;
+
+let currentChordIndex = 0;
+
+let nextNoteTime = 0.0;
+
+let timerID = null;
+
+let bpm = 60;
+
+let activeProgression = [];
+
+let isPreviewing = false;
+
+let previewTimerID = null;
+
+let nextPreviewTime = 0.0;
+
+  
+
+const bpmSlider = document.getElementById('bpmSlider');
+
+const bpmDisplay = document.getElementById('bpmDisplay');
+
+const toggleBtn = document.getElementById('toggleBtn');
+
+const idleState = document.getElementById('idleState');
+
+const playState = document.getElementById('playState');
+
+const progressionSelect = document.getElementById('progressionSelect');
+
+const chordName = document.getElementById('chordName');
+
+const chordDesc = document.getElementById('chordDesc');
+
+const diagramGrid = document.getElementById('diagramGrid');
+
+const stringStatus = document.getElementById('stringStatus');
+
+const customChordPanel = document.getElementById('customChordPanel');
+
+const chordLibrary = document.getElementById('chordLibrary');
+
+const selectedChordsList = document.getElementById('selectedChordsList');
+
+const customChordInput = document.getElementById('customChordInput');
+
+const addCustomBtn = document.getElementById('addCustomBtn');
+
+  
+
+function initAudio() {
+
+if (!audioCtx) {
+
+audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+}
+
+if (audioCtx.state === 'suspended') {
+
+audioCtx.resume();
+
+}
+
+}
+
+  
+
+function playChordSound(time) {
+
+const osc = audioCtx.createOscillator();
+
+const gainNode = audioCtx.createGain();
+
+osc.connect(gainNode);
+
+gainNode.connect(audioCtx.destination);
+
+  
+
+osc.type = 'sine';
+
+osc.frequency.value = 440;
+
+gainNode.gain.setValueAtTime(0.5, time);
+
+gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.2);
+
+  
+
+osc.start(time);
+
+osc.stop(time + 0.2);
+
+}
+
+  
+
+function drawChordDiagram(chordData) {
+
+const existingDots = diagramGrid.querySelectorAll('.finger-dot');
+
+existingDots.forEach(dot => dot.remove());
+
+stringStatus.innerHTML = '';
+
+for (let i = 0; i < 6; i++) {
+
+const marker = document.createElement('div');
+
+marker.className = 'string-marker';
+
+marker.textContent = chordData.strings[i] === 'x' ? '×' : (chordData.strings[i] === '0' ? '○' : '');
+
+stringStatus.appendChild(marker);
+
+}
+
+  
+
+for (let stringIdx = 0; stringIdx < 6; stringIdx++) {
+
+const fretVal = chordData.strings[stringIdx];
+
+const fingerVal = chordData.fingers[stringIdx];
+
+if (fretVal !== 'x' && fretVal !== '0' && parseInt(fretVal) > 0) {
+
+const fret = parseInt(fretVal);
+
+const dot = document.createElement('div');
+
+dot.className = 'finger-dot';
+
+dot.textContent = fingerVal > 0 ? fingerVal : '';
+
+const xPos = (stringIdx / 5) * 100;
+
+const yPos = ((fret - 0.5) / 5) * 100;
+
+dot.style.left = `${xPos}%`;
+
+dot.style.top = `${yPos}%`;
+
+diagramGrid.appendChild(dot);
+
+}
+
+}
+
+}
+
+  
+
+function updateChordDisplay(chordKey) {
+
+const chord = CHORD_DATABASE[chordKey];
+
+chordName.textContent = chord.name;
+
+chordDesc.textContent = chord.fullName;
+
+drawChordDiagram(chord);
+
+}
+
+  
+
+function scheduleChord(index, time) {
+
+playChordSound(time);
+
+  
+
+const drawTime = (time - audioCtx.currentTime) * 1000;
+
+setTimeout(() => {
+
+if (isPlaying) {
+
+updateChordDisplay(activeProgression[index]);
+
+}
+
+}, Math.max(0, drawTime));
+
+}
+
+  
+
+function nextChord() {
+
+const beatsPerChord = 4;
+
+const secondsPerBeat = 60.0 / bpm;
+
+nextNoteTime += secondsPerBeat * beatsPerChord;
+
+currentChordIndex = (currentChordIndex + 1) % activeProgression.length;
+
+}
+
+  
+
+function scheduler() {
+
+while (nextNoteTime < audioCtx.currentTime + 0.1) {
+
+scheduleChord(currentChordIndex, nextNoteTime);
+
+nextChord();
+
+}
+
+timerID = setTimeout(scheduler, 25);
+
+}
+
+  
+
+function startPreview() {
+
+if (isPlaying || isPreviewing) return;
+
+initAudio();
+
+isPreviewing = true;
+
+nextPreviewTime = audioCtx.currentTime + 0.05;
+
+previewScheduler();
+
+}
+
+  
+
+function stopPreview() {
+
+isPreviewing = false;
+
+clearTimeout(previewTimerID);
+
+}
+
+  
+
+function previewScheduler() {
+
+if (!isPreviewing) return;
+
+while (nextPreviewTime < audioCtx.currentTime + 0.1) {
+
+playChordSound(nextPreviewTime);
+
+nextPreviewTime += (60.0 / bpm);
+
+}
+
+previewTimerID = setTimeout(previewScheduler, 50);
+
+}
+
+  
+
+function initChordLibrary() {
+
+chordLibrary.innerHTML = '';
+
+COMMON_CHORDS.forEach(chordName => {
+
+const btn = document.createElement('button');
+
+btn.className = 'chord-option';
+
+btn.textContent = chordName;
+
+btn.addEventListener('click', () => addChordToProgression(chordName));
+
+chordLibrary.appendChild(btn);
+
+});
+
+}
+
+  
+
+function addChordToProgression(chordName) {
+
+if (!CHORD_DATABASE[chordName]) {
+
+alert('Chord not found in database');
+
+return;
+
+}
+
+customChords.push(chordName);
+
+PROGRESSIONS.custom = [...customChords];
+
+updateSelectedChordsList();
+
+}
+
+  
+
+function updateSelectedChordsList() {
+
+selectedChordsList.innerHTML = '';
+
+customChords.forEach((chordName, index) => {
+
+const tag = document.createElement('div');
+
+tag.className = 'selected-chord-tag';
+
+tag.innerHTML = `
+
+<span>${chordName}</span>
+
+<span class="remove-chord" data-index="${index}">×</span>
+
+`;
+
+selectedChordsList.appendChild(tag);
+
+});
+
+  
+
+const removeButtons = selectedChordsList.querySelectorAll('.remove-chord');
+
+removeButtons.forEach(btn => {
+
+btn.addEventListener('click', (e) => {
+
+const index = parseInt(e.target.dataset.index);
+
+customChords.splice(index, 1);
+
+PROGRESSIONS.custom = [...customChords];
+
+updateSelectedChordsList();
+
+});
+
+});
+
+}
+
+  
+
+progressionSelect.addEventListener('change', (e) => {
+
+if (e.target.value === 'custom') {
+
+customChordPanel.classList.add('active');
+
+initChordLibrary();
+
+updateSelectedChordsList();
+
+} else {
+
+customChordPanel.classList.remove('active');
+
+}
+
+});
+
+  
+
+addCustomBtn.addEventListener('click', () => {
+
+const name = customChordInput.value.trim();
+
+if (!name) {
+
+alert('Please enter a chord name');
+
+return;
+
+}
+
+  
+
+if (CHORD_DATABASE[name]) {
+
+addChordToProgression(name);
+
+customChordInput.value = '';
+
+} else {
+
+alert(`Chord "${name}" not found. Available chords: ${Object.keys(CHORD_DATABASE).join(', ')}`);
+
+}
+
+});
+
+  
+
+bpmSlider.addEventListener('mousedown', startPreview);
+
+bpmSlider.addEventListener('touchstart', startPreview);
+
+bpmSlider.addEventListener('mouseup', stopPreview);
+
+bpmSlider.addEventListener('touchend', stopPreview);
+
+bpmSlider.addEventListener('input', (e) => {
+
+bpm = parseInt(e.target.value);
+
+bpmDisplay.textContent = bpm;
+
+});
+
+  
+
+toggleBtn.addEventListener('click', () => {
+
+initAudio();
+
+if (isPlaying) {
+
+isPlaying = false;
+
+clearTimeout(timerID);
+
+toggleBtn.textContent = "START";
+
+idleState.style.opacity = '1';
+
+playState.classList.remove('active');
+
+progressionSelect.disabled = false;
+
+} else {
+
+const progressionKey = progressionSelect.value;
+
+activeProgression = PROGRESSIONS[progressionKey];
+
+if (activeProgression.length === 0) {
+
+alert('Please add at least one chord to the custom progression');
+
+return;
+
+}
+
+isPlaying = true;
+
+currentChordIndex = 0;
+
+nextNoteTime = audioCtx.currentTime + 0.1;
+
+toggleBtn.textContent = "STOP";
+
+idleState.style.opacity = '0';
+
+playState.classList.add('active');
+
+progressionSelect.disabled = true;
+
+  
+
+updateChordDisplay(activeProgression[0]);
+
+scheduler();
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

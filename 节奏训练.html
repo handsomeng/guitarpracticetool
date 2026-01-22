@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Classical Rhythm | 吉他节奏训练</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+
+--bg-color: #F4F1EA;
+
+--ink-color: #2B2B2B;
+
+--gold-accent: #C5A059;
+
+--gold-dim: #D4C5A5;
+
+--font-display: 'Cinzel', serif;
+
+--font-body: 'Cormorant Garamond', serif;
+
+}
+
+  
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+  
+
+body {
+
+background-color: var(--bg-color);
+
+color: var(--ink-color);
+
+font-family: var(--font-body);
+
+height: 100vh;
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+justify-content: center;
+
+overflow: hidden;
+
+}
+
+  
+
+.frame-border {
+
+position: absolute;
+
+top: 20px; bottom: 20px; left: 20px; right: 20px;
+
+border: 2px solid var(--gold-accent);
+
+pointer-events: none;
+
+z-index: 0;
+
+}
+
+.frame-border::after {
+
+content: '';
+
+position: absolute;
+
+top: 4px; bottom: 4px; left: 4px; right: 4px;
+
+border: 1px solid var(--gold-dim);
+
+}
+
+  
+
+.maestro-container {
+
+z-index: 1;
+
+text-align: center;
+
+width: 100%;
+
+max-width: 700px;
+
+position: relative;
+
+padding: 0 20px;
+
+}
+
+  
+
+h1 {
+
+font-family: var(--font-display);
+
+font-weight: 700;
+
+font-size: 1.5rem;
+
+letter-spacing: 0.2em;
+
+color: var(--gold-accent);
+
+margin-bottom: 1rem;
+
+text-transform: uppercase;
+
+}
+
+  
+
+.back-link {
+
+position: absolute;
+
+top: 30px;
+
+left: 30px;
+
+font-family: var(--font-body);
+
+font-size: 0.9rem;
+
+color: var(--gold-accent);
+
+text-decoration: none;
+
+border: 1px solid var(--gold-accent);
+
+padding: 8px 20px;
+
+transition: all 0.3s;
+
+z-index: 10;
+
+}
+
+.back-link:hover {
+
+background: var(--ink-color);
+
+color: var(--bg-color);
+
+}
+
+  
+
+.control-panel {
+
+display: flex;
+
+flex-direction: column;
+
+gap: 15px;
+
+margin-bottom: 1.5rem;
+
+align-items: center;
+
+}
+
+  
+
+select {
+
+appearance: none;
+
+background-color: transparent;
+
+border: 1px solid var(--gold-accent);
+
+color: var(--ink-color);
+
+padding: 8px 15px;
+
+font-family: var(--font-body);
+
+font-size: 1rem;
+
+font-weight: 600;
+
+cursor: pointer;
+
+text-align: center;
+
+min-width: 200px;
+
+background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A059' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+
+background-repeat: no-repeat;
+
+background-position: right 8px center;
+
+background-size: 12px;
+
+padding-right: 25px;
+
+}
+
+  
+
+select:focus {
+
+outline: none;
+
+background-color: rgba(197, 160, 89, 0.1);
+
+}
+
+  
+
+.stage {
+
+position: relative;
+
+min-height: 350px;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: center;
+
+align-items: center;
+
+margin-bottom: 1rem;
+
+}
+
+  
+
+#idleState {
+
+position: absolute;
+
+transition: opacity 0.3s;
+
+}
+
+  
+
+#playState {
+
+width: 100%;
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+gap: 30px;
+
+opacity: 0;
+
+pointer-events: none;
+
+transition: opacity 0.5s;
+
+position: absolute;
+
+}
+
+#playState.active {
+
+opacity: 1;
+
+pointer-events: auto;
+
+position: relative;
+
+}
+
+  
+
+.beat-bar {
+
+display: flex;
+
+gap: 15px;
+
+align-items: center;
+
+}
+
+  
+
+.beat-box {
+
+width: 50px;
+
+height: 50px;
+
+border: 2px solid var(--gold-dim);
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+font-family: var(--font-body);
+
+font-size: 1.8rem;
+
+color: var(--gold-dim);
+
+transition: all 0.15s;
+
+}
+
+  
+
+.beat-box.active {
+
+border-color: var(--gold-accent);
+
+background: var(--gold-accent);
+
+color: var(--bg-color);
+
+box-shadow: 0 0 20px var(--gold-accent);
+
+transform: scale(1.1);
+
+}
+
+  
+
+.strum-display {
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+gap: 15px;
+
+}
+
+  
+
+.strum-arrow {
+
+font-size: 6rem;
+
+color: var(--gold-accent);
+
+line-height: 1;
+
+transition: all 0.1s;
+
+opacity: 0.3;
+
+min-height: 100px;
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+}
+
+  
+
+.strum-arrow.active {
+
+opacity: 1;
+
+text-shadow: 0 0 30px var(--gold-accent);
+
+}
+
+  
+
+.pattern-display {
+
+font-family: var(--font-body);
+
+font-size: 1.1rem;
+
+color: var(--gold-accent);
+
+font-style: italic;
+
+letter-spacing: 0.3em;
+
+}
+
+  
+
+.pattern-name {
+
+font-family: var(--font-display);
+
+font-size: 1rem;
+
+color: var(--ink-color);
+
+letter-spacing: 0.15em;
+
+margin-bottom: 5px;
+
+}
+
+  
+
+.controls {
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+gap: 15px;
+
+margin-top: 10px;
+
+}
+
+  
+
+.bpm-wrapper {
+
+display: flex;
+
+align-items: center;
+
+gap: 15px;
+
+font-family: var(--font-display);
+
+}
+
+  
+
+input[type=range] {
+
+-webkit-appearance: none;
+
+width: 200px;
+
+background: transparent;
+
+}
+
+input[type=range]::-webkit-slider-thumb {
+
+-webkit-appearance: none;
+
+height: 16px;
+
+width: 16px;
+
+border-radius: 50%;
+
+background: var(--ink-color);
+
+border: 2px solid var(--gold-accent);
+
+cursor: pointer;
+
+margin-top: -7px;
+
+transition: box-shadow 0.2s;
+
+}
+
+input[type=range]:active::-webkit-slider-thumb {
+
+box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.3);
+
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+
+width: 100%;
+
+height: 2px;
+
+background: var(--gold-dim);
+
+}
+
+  
+
+.btn {
+
+background: transparent;
+
+border: 1px solid var(--ink-color);
+
+color: var(--ink-color);
+
+padding: 12px 40px;
+
+font-family: var(--font-display);
+
+font-size: 1rem;
+
+letter-spacing: 0.1em;
+
+cursor: pointer;
+
+transition: all 0.3s ease;
+
+}
+
+.btn:hover {
+
+background: var(--ink-color);
+
+color: var(--bg-color);
+
+}
+
+  
+
+.status-text {
+
+font-size: 0.9rem;
+
+font-style: italic;
+
+opacity: 0.6;
+
+}
+
+  
+
+.main-display {
+
+font-family: var(--font-display);
+
+font-size: 3rem;
+
+color: var(--ink-color);
+
+}
+
+  
+
+.note-display {
+
+font-size: 1.2rem;
+
+font-style: italic;
+
+color: var(--gold-accent);
+
+margin-top: 5px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+  
+
+<div class="frame-border"></div>
+
+<a href="index.html" class="back-link">← BACK</a>
+
+  
+
+<div class="maestro-container">
+
+<h1>Rhythm Etude</h1>
+
+  
+
+<div class="control-panel">
+
+<select id="patternSelect">
+
+<option value="basic_down">Basic Down (↓↓↓↓)</option>
+
+<option value="down_up">Down Up (↓↑↓↑)</option>
+
+<option value="folk">Folk (↓↓↑↑↓↑)</option>
+
+<option value="mute">Mute (↓×↑×↓↑)</option>
+
+<option value="soul">Soul (↓×↓↑×↑)</option>
+
+<option value="rock">Rock (↓↓↑↓↑)</option>
+
+</select>
+
+</div>
+
+  
+
+<div class="stage">
+
+<div id="idleState">
+
+<div class="main-display">Ready</div>
+
+<div class="note-display">Select Pattern & Start</div>
+
+</div>
+
+  
+
+<div id="playState">
+
+<div class="beat-bar" id="beatBar"></div>
+
+  
+
+<div class="strum-display">
+
+<div class="strum-arrow" id="strumArrow">↓</div>
+
+<div>
+
+<div class="pattern-name" id="patternName">Basic Down</div>
+
+<div class="pattern-display" id="patternDisplay">↓ ↓ ↓ ↓</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+  
+
+<div class="controls">
+
+<div class="bpm-wrapper">
+
+<span style="font-size: 0.8rem; letter-spacing: 0.1em;">LARGO</span>
+
+<input type="range" id="bpmSlider" min="30" max="120" value="60">
+
+<span style="font-size: 0.8rem; letter-spacing: 0.1em;">PRESTO</span>
+
+</div>
+
+<div class="status-text">Tempo: <span id="bpmDisplay">60</span> BPM</div>
+
+<button class="btn" id="toggleBtn">START</button>
+
+</div>
+
+</div>
+
+  
+
+<script>
+
+const RHYTHM_PATTERNS = {
+
+'basic_down': {
+
+name: 'Basic Down',
+
+pattern: ['↓', '↓', '↓', '↓'],
+
+display: '↓ ↓ ↓ ↓',
+
+sounds: ['down', 'down', 'down', 'down']
+
+},
+
+'down_up': {
+
+name: 'Down Up',
+
+pattern: ['↓', '↑', '↓', '↑'],
+
+display: '↓ ↑ ↓ ↑',
+
+sounds: ['down', 'up', 'down', 'up']
+
+},
+
+'folk': {
+
+name: 'Folk',
+
+pattern: ['↓', '↓', '↑', '↑', '↓', '↑'],
+
+display: '↓ ↓ ↑ ↑ ↓ ↑',
+
+sounds: ['down', 'down', 'up', 'up', 'down', 'up']
+
+},
+
+'mute': {
+
+name: 'Mute',
+
+pattern: ['↓', '×', '↑', '×', '↓', '↑'],
+
+display: '↓ × ↑ × ↓ ↑',
+
+sounds: ['down', 'mute', 'up', 'mute', 'down', 'up']
+
+},
+
+'soul': {
+
+name: 'Soul',
+
+pattern: ['↓', '×', '↓', '↑', '×', '↑'],
+
+display: '↓ × ↓ ↑ × ↑',
+
+sounds: ['down', 'mute', 'down', 'up', 'mute', 'up']
+
+},
+
+'rock': {
+
+name: 'Rock',
+
+pattern: ['↓', '↓', '↑', '↓', '↑'],
+
+display: '↓ ↓ ↑ ↓ ↑',
+
+sounds: ['down', 'down', 'up', 'down', 'up']
+
+}
+
+};
+
+  
+
+let audioCtx = null;
+
+let isPlaying = false;
+
+let currentStepIndex = 0;
+
+let currentBeatNum = 1;
+
+let nextNoteTime = 0.0;
+
+let timerID = null;
+
+let bpm = 60;
+
+let activePattern = null;
+
+let isPreviewing = false;
+
+let previewTimerID = null;
+
+let nextPreviewTime = 0.0;
+
+  
+
+const bpmSlider = document.getElementById('bpmSlider');
+
+const bpmDisplay = document.getElementById('bpmDisplay');
+
+const toggleBtn = document.getElementById('toggleBtn');
+
+const idleState = document.getElementById('idleState');
+
+const playState = document.getElementById('playState');
+
+const patternSelect = document.getElementById('patternSelect');
+
+const strumArrow = document.getElementById('strumArrow');
+
+const patternName = document.getElementById('patternName');
+
+const patternDisplay = document.getElementById('patternDisplay');
+
+const beatBar = document.getElementById('beatBar');
+
+  
+
+let beatBoxes = [];
+
+  
+
+function initAudio() {
+
+if (!audioCtx) {
+
+audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+}
+
+if (audioCtx.state === 'suspended') {
+
+audioCtx.resume();
+
+}
+
+}
+
+  
+
+function playSound(time, type) {
+
+const osc = audioCtx.createOscillator();
+
+const gainNode = audioCtx.createGain();
+
+osc.connect(gainNode);
+
+gainNode.connect(audioCtx.destination);
+
+  
+
+osc.type = 'sine';
+
+if (type === 'down') {
+
+osc.frequency.value = 400;
+
+gainNode.gain.setValueAtTime(0.4, time);
+
+gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
+
+osc.start(time);
+
+osc.stop(time + 0.15);
+
+} else if (type === 'up') {
+
+osc.frequency.value = 600;
+
+gainNode.gain.setValueAtTime(0.3, time);
+
+gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
+
+osc.start(time);
+
+osc.stop(time + 0.12);
+
+} else if (type === 'mute') {
+
+osc.type = 'square';
+
+osc.frequency.value = 200;
+
+gainNode.gain.setValueAtTime(0.15, time);
+
+gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+
+osc.start(time);
+
+osc.stop(time + 0.05);
+
+}
+
+}
+
+  
+
+function createBeatBoxes(pattern) {
+
+beatBar.innerHTML = '';
+
+beatBoxes = [];
+
+pattern.pattern.forEach((arrow, index) => {
+
+const box = document.createElement('div');
+
+box.className = 'beat-box';
+
+box.textContent = arrow;
+
+beatBar.appendChild(box);
+
+beatBoxes.push(box);
+
+});
+
+}
+
+  
+
+function updateVisuals(stepIndex) {
+
+if (!isPlaying || !activePattern) return;
+
+  
+
+const step = activePattern.pattern[stepIndex];
+
+  
+
+// 更新扫弦箭头
+
+strumArrow.textContent = step;
+
+strumArrow.classList.add('active');
+
+setTimeout(() => {
+
+strumArrow.classList.remove('active');
+
+}, 150);
+
+  
+
+// 高亮当前步骤的方块
+
+beatBoxes.forEach((box, idx) => {
+
+if (idx === stepIndex) {
+
+box.classList.add('active');
+
+} else {
+
+box.classList.remove('active');
+
+}
+
+});
+
+}
+
+  
+
+function scheduleStep(index, time) {
+
+const sound = activePattern.sounds[index];
+
+playSound(time, sound);
+
+  
+
+// 立即更新视觉，不使用延迟
+
+if (time - audioCtx.currentTime < 0.05) {
+
+updateVisuals(index);
+
+} else {
+
+const drawTime = (time - audioCtx.currentTime) * 1000;
+
+setTimeout(() => {
+
+updateVisuals(index);
+
+}, drawTime);
+
+}
+
+}
+
+  
+
+function nextStep() {
+
+// 每拍的秒数
+
+const secondsPerBeat = 60.0 / bpm;
+
+// 每个节奏型循环是 4 拍，所以每步的时间 = 4拍时间 / 总步数
+
+const secondsPerStep = (secondsPerBeat * 4) / activePattern.pattern.length;
+
+nextNoteTime += secondsPerStep;
+
+currentStepIndex = (currentStepIndex + 1) % activePattern.pattern.length;
+
+}
+
+  
+
+function scheduler() {
+
+if (!isPlaying) return;
+
+while (nextNoteTime < audioCtx.currentTime + 0.1) {
+
+scheduleStep(currentStepIndex, nextNoteTime);
+
+nextStep();
+
+}
+
+timerID = setTimeout(scheduler, 25);
+
+}
+
+  
+
+function startPreview() {
+
+if (isPlaying || isPreviewing) return;
+
+initAudio();
+
+isPreviewing = true;
+
+nextPreviewTime = audioCtx.currentTime + 0.05;
+
+previewScheduler();
+
+}
+
+  
+
+function stopPreview() {
+
+isPreviewing = false;
+
+clearTimeout(previewTimerID);
+
+}
+
+  
+
+function previewScheduler() {
+
+if (!isPreviewing) return;
+
+while (nextPreviewTime < audioCtx.currentTime + 0.1) {
+
+playSound(nextPreviewTime, 'down');
+
+nextPreviewTime += (60.0 / bpm);
+
+}
+
+previewTimerID = setTimeout(previewScheduler, 50);
+
+}
+
+  
+
+bpmSlider.addEventListener('mousedown', startPreview);
+
+bpmSlider.addEventListener('touchstart', startPreview);
+
+bpmSlider.addEventListener('mouseup', stopPreview);
+
+bpmSlider.addEventListener('touchend', stopPreview);
+
+bpmSlider.addEventListener('input', (e) => {
+
+bpm = parseInt(e.target.value);
+
+bpmDisplay.textContent = bpm;
+
+});
+
+  
+
+toggleBtn.addEventListener('click', () => {
+
+initAudio();
+
+if (isPlaying) {
+
+isPlaying = false;
+
+clearTimeout(timerID);
+
+toggleBtn.textContent = "START";
+
+idleState.style.opacity = '1';
+
+playState.classList.remove('active');
+
+patternSelect.disabled = false;
+
+beatBoxes.forEach(box => box.classList.remove('active'));
+
+} else {
+
+const patternKey = patternSelect.value;
+
+activePattern = RHYTHM_PATTERNS[patternKey];
+
+// 创建对应数量的方块
+
+createBeatBoxes(activePattern);
+
+isPlaying = true;
+
+currentStepIndex = 0;
+
+currentBeatNum = 1;
+
+nextNoteTime = audioCtx.currentTime + 0.1;
+
+toggleBtn.textContent = "STOP";
+
+idleState.style.opacity = '0';
+
+playState.classList.add('active');
+
+patternSelect.disabled = true;
+
+  
+
+patternName.textContent = activePattern.name;
+
+patternDisplay.textContent = activePattern.display;
+
+// 初始化第一个方块高亮
+
+if (beatBoxes.length > 0) {
+
+beatBoxes[0].classList.add('active');
+
+}
+
+  
+
+scheduler();
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

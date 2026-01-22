@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Chromatic | 吉他爬格子练习</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* 调色板：古典欧洲风格 */
+            --bg-color: #F4F1EA;       /* 羊皮纸米色 */
+            --ink-color: #2B2B2B;      /* 深炭灰墨色 */
+            --gold-accent: #C5A059;    /* 复古金 */
+            --gold-dim: #D4C5A5;       /* 暗淡金 */
+            --highlight-color: #8A2BE2; /* 视觉引导色 */
+            
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Cormorant Garamond', serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--ink-color);
+            font-family: var(--font-body);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* 装饰性外框 */
+        .frame-border {
+            position: absolute;
+            top: 20px; bottom: 20px; left: 20px; right: 20px;
+            border: 2px solid var(--gold-accent);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .frame-border::after {
+            content: '';
+            position: absolute;
+            top: 4px; bottom: 4px; left: 4px; right: 4px;
+            border: 1px solid var(--gold-dim);
+        }
+
+        .maestro-container {
+            z-index: 1;
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* --- 模式选择区 --- */
+        .control-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+
+        .mode-selectors {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        select, input[type="number"] {
+            appearance: none;
+            background-color: transparent;
+            border: 1px solid var(--gold-accent);
+            color: var(--ink-color);
+            padding: 8px 15px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A059' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 12px;
+            padding-right: 25px;
+        }
+        
+        input[type="number"] {
+             width: 80px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-label {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--gold-accent);
+            font-style: italic;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            background-color: rgba(197, 160, 89, 0.1);
+        }
+
+        /* --- 可视化舞台 --- */
+        .stage {
+            position: relative;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        #idleState {
+            position: absolute;
+            transition: opacity 0.3s;
+        }
+
+        #playState {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+            position: absolute; 
+        }
+        #playState.active {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative; 
+        }
+
+        /* --- 吉他指板 --- */
+        .fretboard-container {
+            width: 100%;
+            max-width: 500px;
+            height: 180px;
+            position: relative;
+            margin: 10px 0;
+            perspective: 800px; 
+        }
+
+        .fretboard {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #F9F7F2 0%, #EFEBE0 100%);
+            border: 1px solid var(--gold-dim);
+            border-radius: 4px;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 15px 0; 
+            margin-left: 20px; 
+            width: calc(100% - 20px);
+        }
+
+        .fret-wires {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            pointer-events: none;
+        }
+        .fret-wire {
+            flex: 1;
+            border-right: 2px solid var(--gold-accent);
+            position: relative;
+        }
+        /* 动态显示品数 */
+        .fret-wire::after { 
+            content: attr(data-fret-display); /* Changed to use dynamic attribute */
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            color: var(--gold-accent);
+        }
+        
+        .nut {
+            position: absolute;
+            left: -5px; 
+            top: 0; bottom: 0;
+            width: 5px;
+            background-color: var(--ink-color);
+            z-index: 2;
+        }
+
+        .string-line {
+            position: relative;
+            width: 100%;
+            background-color: var(--ink-color);
+            opacity: 0.7;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .s1 { height: 1px; } 
+        .s2 { height: 1.5px; }
+        .s3 { height: 2px; }
+        .s4 { height: 2.5px; }
+        .s5 { height: 3px; }
+        .s6 { height: 4px; } 
+
+        .string-label {
+            position: absolute;
+            left: -25px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-style: italic;
+            color: var(--gold-accent);
+            transform: translateY(-50%);
+        }
+
+        .marker {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--ink-color);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold-accent), 0 0 0 4px rgba(197, 160, 89, 0.2);
+            z-index: 10;
+            transition: top 0.1s, left 0.1s;
+            transform: translate(-50%, -50%);
+            display: none; 
+        }
+        .marker.visible { display: block; }
+
+        .text-feedback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .main-info-row {
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--ink-color);
+            line-height: 1;
+        }
+        .info-group {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+        .label-cn {
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            color: var(--gold-accent);
+        }
+        .divider {
+            color: var(--gold-dim);
+            font-weight: 300;
+            font-size: 2rem;
+            transform: translateY(-5px);
+        }
+        .note-name-sub {
+            margin-top: 5px;
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--gold-accent);
+            opacity: 0.8;
+        }
+
+        /* --- 控制区 --- */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .bpm-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-family: var(--font-display);
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 200px;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: var(--ink-color);
+            border: 2px solid var(--gold-accent);
+            cursor: pointer;
+            margin-top: -7px; 
+            transition: box-shadow 0.2s;
+        }
+        input[type=range]:active::-webkit-slider-thumb {
+            box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 2px;
+            background: var(--gold-dim);
+        }
+        .btn {
+            background: transparent;
+            border: 1px solid var(--ink-color);
+            color: var(--ink-color);
+            padding: 12px 40px;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: var(--ink-color);
+            color: var(--bg-color);
+        }
+        .status-text {
+            font-size: 0.9rem;
+            font-style: italic;
+            opacity: 0.6;
+        }
+        .main-display {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--ink-color);
+        }
+        .note-display {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--gold-accent);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="frame-border"></div>
+
+    <div class="maestro-container">
+        <h1>Chromatic Etude</h1>
+
+        <!-- 模式选择器 -->
+        <div class="control-panel">
+            <div class="mode-selectors">
+                <select id="patternSelect">
+                    <option value="chromatic">Chromatic (爬格子)</option>
+                    <option value="c_major">Major Scale (音阶)</option>
+                </select>
+                <select id="directionSelect">
+                    <option value="asc">Up (上行)</option>
+                    <option value="desc">Down (下行)</option>
+                    <option value="loop">Loop (循环)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <span class="input-label">Start Pos (起始把位):</span>
+                <input type="number" id="baseFretInput" value="1" min="1" max="12">
+            </div>
+        </div>
+
+        <div class="stage">
+            <!-- 待机 -->
+            <div id="idleState">
+                <div class="main-display">Ready</div>
+                <div class="note-display">Select Mode & Start</div>
+            </div>
+
+            <!-- 演奏 -->
+            <div id="playState">
+                <div class="fretboard-container">
+                    <div class="fretboard" id="fretboard">
+                        <div class="nut"></div>
+                        <div class="fret-wires">
+                            <!-- 动态 ID 用于 JS 更新显示的品数 -->
+                            <div class="fret-wire" id="wire1" data-fret-display="1"></div>
+                            <div class="fret-wire" id="wire2" data-fret-display="2"></div>
+                            <div class="fret-wire" id="wire3" data-fret-display="3"></div>
+                            <div class="fret-wire" id="wire4" data-fret-display="4"></div>
+                        </div>
+                        <div class="string-line s1"><span class="string-label">e</span></div> 
+                        <div class="string-line s2"><span class="string-label">B</span></div>
+                        <div class="string-line s3"><span class="string-label">G</span></div>
+                        <div class="string-line s4"><span class="string-label">D</span></div>
+                        <div class="string-line s5"><span class="string-label">A</span></div>
+                        <div class="string-line s6"><span class="string-label">E</span></div>
+                        <div class="marker" id="fretMarker"></div>
+                    </div>
+                </div>
+
+                <div class="text-feedback">
+                    <div class="main-info-row">
+                        <div class="info-group">
+                            <span id="stringNameMain">6</span>
+                            <span class="label-cn">弦</span>
+                        </div>
+                        <span class="divider">/</span>
+                        <div class="info-group">
+                            <span id="fretNameMain">1</span>
+                            <span class="label-cn">品</span>
+                        </div>
+                    </div>
+                    <div class="note-name-sub">Note: <span id="noteNameMain">F</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="bpm-wrapper">
+                <span style="font-size: 0.8rem; letter-spacing: 0.1em;">LARGO</span>
+                <input type="range" id="bpmSlider" min="40" max="160" value="60">
+                <span style="font-size: 0.8rem; letter-spacing: 0.1em;">PRESTO</span>
+            </div>
+            <div class="status-text">Tempo: <span id="bpmDisplay">60</span> BPM</div>
+            
+            <button class="btn" id="toggleBtn">START</button>
+        </div>
+    </div>
+
+<script>
+    /* Logic: Patterns & Engine */
+
+    // 1. 数据定义
+    const STRING_BASE_NOTES = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 };
+    const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    
+    // 辅助：获取音名
+    function getNoteName(midiVal) {
+        return NOTE_NAMES[midiVal % 12];
+    }
+
+    // 生成爬格子 Chromatic (1-2-3-4 based on position)
+    function generateChromatic(baseFret) {
+        let pattern = [];
+        // 从 6 弦到 1 弦 (Ascending Logic)
+        for (let s = 6; s >= 1; s--) {
+            // 品数随 baseFret 偏移
+            for (let i = 0; i < 4; i++) {
+                const f = baseFret + i; 
+                const midiVal = STRING_BASE_NOTES[s] + f;
+                pattern.push({
+                    string: s,
+                    fret: f,
+                    note: getNoteName(midiVal),
+                    isStart: i === 0 // 每弦第一个音
+                });
+            }
+        }
+        return pattern;
+    }
+
+    // 生成大调音阶 (Based on C Major Shape, shifted by position)
+    // C Major Shape (Open Position):
+    // Str 5: 3
+    // Str 4: 0, 2, 3
+    // Str 3: 0, 2
+    // Str 2: 0, 1
+    function generateScale(baseFret) {
+        // 定义相对 C Major 指型的偏移量 (Relative to Nut/Capo)
+        // 0 代表空弦(或Capo位)，1代表第1品(或Capo+1)
+        // 如果 baseFret = 1 (默认)，0 就是 0品。
+        // 如果 baseFret = 2 (C#)，0 变成 1品 (Capo效果)，1 变成 2品。
+        
+        const cShape = [
+            { s: 5, fRel: 3, isRoot: true },  // Do (Root)
+            { s: 4, fRel: 0, isRoot: false }, // Re
+            { s: 4, fRel: 2, isRoot: false }, // Mi
+            { s: 4, fRel: 3, isRoot: false }, // Fa
+            { s: 3, fRel: 0, isRoot: false }, // So
+            { s: 3, fRel: 2, isRoot: false }, // La
+            { s: 2, fRel: 0, isRoot: false }, // Ti
+            { s: 2, fRel: 1, isRoot: true }   // Do (High)
+        ];
+
+        let pattern = [];
+        const shift = baseFret - 1; // Base 1 = shift 0. Base 2 = shift 1.
+
+        cShape.forEach(step => {
+            // 计算实际品数
+            // 如果是指型中的 "0" (空弦)，在移调后变成了 baseFret-1 的位置吗？
+            // 比如变调夹夹在 1 品 (Base 2)，原本的空弦 0 变成了按住 1 品。
+            // 原本的 3 品变成了 4 品。
+            // 公式：ActualFret = RelativeFret + (BaseFret - 1)
+            // 但是要注意：如果 BaseFret=1, 0+0=0 (Open String). Correct.
+            // 如果 BaseFret=2, 0+1=1 (Fret 1). Correct.
+            
+            const actualFret = step.fRel + shift;
+            const midiVal = STRING_BASE_NOTES[step.s] + actualFret;
+            
+            pattern.push({
+                string: step.s,
+                fret: actualFret,
+                note: getNoteName(midiVal),
+                isStart: step.isRoot // 根音作为重音
+            });
+        });
+
+        return pattern;
+    }
+
+    // 2. 状态变量
+    let audioCtx = null;
+    let isPlaying = false;
+    let currentNoteIndex = 0;
+    let nextNoteTime = 0.0;
+    let timerID = null;
+    let bpm = 60;
+    let isPreviewing = false;
+    let previewTimerID = null;
+    let nextPreviewTime = 0.0;
+
+    let activePattern = []; 
+
+    // DOM 引用
+    const bpmSlider = document.getElementById('bpmSlider');
+    const bpmDisplay = document.getElementById('bpmDisplay');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const idleState = document.getElementById('idleState');
+    const playState = document.getElementById('playState');
+    const fretMarker = document.getElementById('fretMarker');
+    
+    const patternSelect = document.getElementById('patternSelect');
+    const directionSelect = document.getElementById('directionSelect');
+    const baseFretInput = document.getElementById('baseFretInput');
+
+    const noteNameMain = document.getElementById('noteNameMain');
+    const stringNameMain = document.getElementById('stringNameMain');
+    const fretNameMain = document.getElementById('fretNameMain');
+    
+    // Wire labels
+    const wire1 = document.getElementById('wire1');
+    const wire2 = document.getElementById('wire2');
+    const wire3 = document.getElementById('wire3');
+    const wire4 = document.getElementById('wire4');
+
+    // 3. 核心逻辑：获取当前练习模式数据
+    function refreshPattern() {
+        const pType = patternSelect.value;
+        const dir = directionSelect.value;
+        let baseFret = parseInt(baseFretInput.value) || 1;
+        if (baseFret < 1) baseFret = 1;
+        if (baseFret > 12) baseFret = 12; // Limit max
+        
+        // 更新指板上的品数显示
+        wire1.setAttribute('data-fret-display', baseFret);
+        wire2.setAttribute('data-fret-display', baseFret + 1);
+        wire3.setAttribute('data-fret-display', baseFret + 2);
+        wire4.setAttribute('data-fret-display', baseFret + 3);
+
+        let basePattern = [];
+        
+        if (pType === 'chromatic') {
+            basePattern = generateChromatic(baseFret);
+        } else if (pType === 'c_major') {
+            basePattern = generateScale(baseFret);
+        }
+
+        // 处理方向
+        if (dir === 'asc') {
+            activePattern = basePattern;
+        } else if (dir === 'desc') {
+            // 下行：完全反转
+            activePattern = [...basePattern].reverse();
+        } else if (dir === 'loop') {
+            // 循环：上行 + 下行
+            // 包含最高音的重复 (Do...Do, Do...Do) 以保持 4/4 拍整齐
+            // C Major: 8 + 8 = 16 notes.
+            // Chromatic: 24 + 24 = 48 notes.
+            const up = [...basePattern];
+            const down = [...basePattern].reverse();
+            activePattern = up.concat(down);
+        }
+    }
+
+    // 4. Audio 引擎
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    function playClick(time, accent = false) {
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc.type = 'sine';
+        osc.frequency.value = accent ? 880 : 440; 
+        
+        gainNode.gain.setValueAtTime(0.5, time);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.1);
+
+        osc.start(time);
+        osc.stop(time + 0.1);
+    }
+
+    // 5. 调度器
+    function scheduleNote(index, time) {
+        const step = activePattern[index];
+        // 重音逻辑
+        playClick(time, step.isStart);
+
+        const drawTime = (time - audioCtx.currentTime) * 1000;
+        setTimeout(() => {
+            updateVisuals(step);
+        }, Math.max(0, drawTime));
+    }
+
+    function nextNote() {
+        const secondsPerBeat = 60.0 / bpm;
+        nextNoteTime += secondsPerBeat;
+        currentNoteIndex = (currentNoteIndex + 1) % activePattern.length;
+    }
+
+    function scheduler() {
+        while (nextNoteTime < audioCtx.currentTime + 0.1) {
+            scheduleNote(currentNoteIndex, nextNoteTime);
+            nextNote();
+        }
+        timerID = setTimeout(scheduler, 25);
+    }
+
+    // 预览调度
+    function startPreview() {
+        if (isPlaying || isPreviewing) return;
+        initAudio();
+        isPreviewing = true;
+        nextPreviewTime = audioCtx.currentTime + 0.05;
+        previewScheduler();
+    }
+    function stopPreview() {
+        isPreviewing = false;
+        clearTimeout(previewTimerID);
+    }
+    function previewScheduler() {
+        if (!isPreviewing) return;
+        while (nextPreviewTime < audioCtx.currentTime + 0.1) {
+            playClick(nextPreviewTime, true);
+            nextPreviewTime += (60.0 / bpm);
+        }
+        previewTimerID = setTimeout(previewScheduler, 50);
+    }
+
+    // 6. UI 更新
+    function updateVisuals(data) {
+        if (!isPlaying) return;
+
+        noteNameMain.textContent = data.note;
+        stringNameMain.textContent = data.string;
+        fretNameMain.textContent = data.fret;
+
+        // 图形定位
+        const stringElem = document.querySelector(`.s${data.string}`);
+        const fretboardRect = document.querySelector('.fretboard').getBoundingClientRect();
+        const stringRect = stringElem.getBoundingClientRect();
+
+        const topPos = stringRect.top - fretboardRect.top + (stringRect.height / 2);
+        
+        // 获取当前 baseFret
+        let base = parseInt(baseFretInput.value) || 1;
+        
+        // 计算 Marker 水平位置
+        // 显示逻辑：我们将 fretboard 视为当前把位的 4 个品格视窗
+        // Slot 1 = Base Fret
+        // Slot 2 = Base + 1
+        // Slot 3 = Base + 2
+        // Slot 4 = Base + 3
+        // 如果 fret < base (例如 open string while base=1)，放在 nut 处
+        
+        let relativeIndex = 0; // 0=Nut, 1=Slot1, 2=Slot2...
+        
+        if (data.fret < base) {
+            // 比当前把位低，视为“空弦/Nut”位置 (左侧)
+            relativeIndex = 0;
+        } else {
+            // 计算是第几个格子 (1-4)
+            relativeIndex = data.fret - base + 1;
+        }
+
+        // Slot 1-4 对应 CSS 的 12.5%, 37.5%, 62.5%, 87.5%
+        // Nut 对应 0%
+        let leftPercent = 0;
+        if (relativeIndex <= 0) {
+            leftPercent = 0; 
+        } else if (relativeIndex > 4) {
+            leftPercent = 95; // 超出显示范围防御性处理
+        } else {
+            leftPercent = (relativeIndex - 1) * 25 + 12.5;
+        }
+
+        fretMarker.style.top = `${topPos}px`;
+        fretMarker.style.left = `${leftPercent}%`;
+        
+        // 空弦/Nut 样式特殊处理
+        if (relativeIndex <= 0) {
+             fretMarker.style.left = `-8px`; 
+             fretMarker.style.backgroundColor = "transparent";
+             fretMarker.style.border = "4px solid var(--ink-color)";
+             fretMarker.style.boxShadow = "none";
+        } else {
+             fretMarker.style.backgroundColor = "var(--ink-color)";
+             fretMarker.style.border = "none";
+             fretMarker.style.boxShadow = "0 0 10px var(--gold-accent), 0 0 0 4px rgba(197, 160, 89, 0.2)";
+        }
+
+        fretMarker.classList.add('visible');
+    }
+
+    // 7. 事件绑定
+    bpmSlider.addEventListener('mousedown', startPreview);
+    bpmSlider.addEventListener('touchstart', startPreview);
+    bpmSlider.addEventListener('mouseup', stopPreview);
+    bpmSlider.addEventListener('touchend', stopPreview);
+    bpmSlider.addEventListener('input', (e) => {
+        bpm = parseInt(e.target.value);
+        bpmDisplay.textContent = bpm;
+    });
+    
+    // 输入框变更时如果没开始播放，更新品丝文字
+    baseFretInput.addEventListener('input', (e) => {
+        let val = parseInt(e.target.value) || 1;
+        wire1.setAttribute('data-fret-display', val);
+        wire2.setAttribute('data-fret-display', val + 1);
+        wire3.setAttribute('data-fret-display', val + 2);
+        wire4.setAttribute('data-fret-display', val + 3);
+    });
+
+    toggleBtn.addEventListener('click', () => {
+        initAudio();
+        if (isPlaying) {
+            // Stop
+            isPlaying = false;
+            clearTimeout(timerID);
+            toggleBtn.textContent = "START";
+            idleState.style.opacity = '1';
+            playState.classList.remove('active');
+            fretMarker.classList.remove('visible');
+            
+            patternSelect.disabled = false;
+            directionSelect.disabled = false;
+            baseFretInput.disabled = false;
+        } else {
+            // Start
+            refreshPattern();
+
+            isPlaying = true;
+            currentNoteIndex = 0;
+            nextNoteTime = audioCtx.currentTime + 0.1;
+            
+            toggleBtn.textContent = "STOP";
+            idleState.style.opacity = '0';
+            playState.classList.add('active');
+            
+            patternSelect.disabled = true;
+            directionSelect.disabled = true;
+            baseFretInput.disabled = true;
+
+            updateVisuals(activePattern[0]);
+            scheduler();
+        }
+    });
+
+</script>
+</body>
+</html>
