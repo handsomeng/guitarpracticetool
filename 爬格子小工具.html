@@ -50,6 +50,24 @@
             border: 1px solid var(--gold-dim);
         }
 
+        .back-link {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--gold-accent);
+            text-decoration: none;
+            border: 1px solid var(--gold-accent);
+            padding: 8px 20px;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        .back-link:hover {
+            background: var(--ink-color);
+            color: var(--bg-color);
+        }
+
         .maestro-container {
             z-index: 1;
             text-align: center;
@@ -396,6 +414,7 @@
 <body>
 
     <div class="frame-border"></div>
+    <a href="app.html" class="back-link">← BACK</a>
 
     <div class="maestro-container">
         <h1>Chromatic Etude</h1>
