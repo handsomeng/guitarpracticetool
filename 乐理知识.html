@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Theory | 吉他乐理知识</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #F4F1EA;
+            --ink-color: #2B2B2B;
+            --gold-accent: #C5A059;
+            --gold-dim: #D4C5A5;
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Cormorant Garamond', serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--ink-color);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .frame-border {
+            position: fixed;
+            top: 20px; bottom: 20px; left: 20px; right: 20px;
+            border: 2px solid var(--gold-accent);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .frame-border::after {
+            content: '';
+            position: absolute;
+            top: 4px; bottom: 4px; left: 4px; right: 4px;
+            border: 1px solid var(--gold-dim);
+        }
+
+        .back-link {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--gold-accent);
+            text-decoration: none;
+            border: 1px solid var(--gold-accent);
+            padding: 8px 20px;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        .back-link:hover {
+            background: var(--ink-color);
+            color: var(--bg-color);
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            padding: 80px 40px 40px 40px;
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            overflow-y: auto;
+            padding-right: 20px;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--gold-dim);
+            border-radius: 3px;
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 0.2em;
+            color: var(--gold-accent);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .chapter {
+            margin-bottom: 1.5rem;
+        }
+
+        .chapter-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            color: var(--ink-color);
+            padding: 10px 15px;
+            cursor: pointer;
+            border: 1px solid var(--gold-dim);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chapter-title:hover {
+            background: rgba(197, 160, 89, 0.1);
+        }
+
+        .chapter-title.active {
+            background: var(--ink-color);
+            color: var(--bg-color);
+            border-color: var(--ink-color);
+        }
+
+        .chapter-icon {
+            font-size: 1.2rem;
+        }
+
+        .sections {
+            display: none;
+            padding-left: 15px;
+            margin-top: 10px;
+        }
+
+        .sections.open {
+            display: block;
+        }
+
+        .section-item {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--gold-accent);
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 2px solid transparent;
+        }
+
+        .section-item:hover {
+            color: var(--ink-color);
+            border-left-color: var(--gold-accent);
+        }
+
+        .section-item.active {
+            color: var(--ink-color);
+            border-left-color: var(--ink-color);
+            font-weight: 600;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 20px 40px 20px;
+        }
+
+        .content-area::-webkit-scrollbar {
+            width: 8px;
+        }
+        .content-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--gold-dim);
+            border-radius: 4px;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: 0.15em;
+            color: var(--ink-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--gold-accent);
+        }
+
+        .content-body {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--ink-color);
+        }
+
+        .content-body p {
+            margin-bottom: 1.5rem;
+        }
+
+        .content-body ul {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .content-body li {
+            margin-bottom: 0.8rem;
+        }
+
+        .highlight-box {
+            background: rgba(197, 160, 89, 0.1);
+            border-left: 3px solid var(--gold-accent);
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .diagram {
+            margin: 2rem 0;
+            padding: 2rem;
+            border: 1px solid var(--gold-dim);
+            text-align: center;
+        }
+
+        .diagram-title {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            color: var(--gold-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .keyboard-diagram {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: var(--ink-color);
+            white-space: pre;
+            display: inline-block;
+            text-align: left;
+        }
+
+        .fretboard-interactive {
+            width: 100%;
+            max-width: 600px;
+            height: 220px;
+            position: relative;
+            margin: 2rem auto;
+            background: linear-gradient(to bottom, #F9F7F2 0%, #EFEBE0 100%);
+            border: 1px solid var(--gold-dim);
+            border-radius: 4px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gold-dim);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--ink-color);
+            color: var(--ink-color);
+            padding: 10px 30px;
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--ink-color);
+            color: var(--bg-color);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 60px 20px 20px 20px;
+            }
+            .sidebar {
+                width: 100%;
+                max-height: 200px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+    <script src="auth-check.js"></script>
+</head>
+<body>
+
+    <div class="frame-border"></div>
+    <a href="index.html" class="back-link">← 返回</a>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h1 class="page-title">乐理知识</h1>
+            
+            <div class="chapter" data-chapter="notes">
+                <div class="chapter-title">
+                    <span class="chapter-icon">♪</span>
+                    <span>音符与音名</span>
+                </div>
+                <div class="sections">
+                    <div class="section-item" data-section="notes-1">十二平均律</div>
+                    <div class="section-item" data-section="notes-2">音名与唱名</div>
+                    <div class="section-item" data-section="notes-3">指板音符分布</div>
+                </div>
+            </div>
+
+            <div class="chapter" data-chapter="intervals">
+                <div class="chapter-title">
+                    <span class="chapter-icon">⊕</span>
+                    <span>音程</span>
+                </div>
+                <div class="sections">
+                    <div class="section-item" data-section="intervals-1">音程的定义</div>
+                    <div class="section-item" data-section="intervals-2">音程的度数</div>
+                    <div class="section-item" data-section="intervals-3">音程的性质</div>
+                    <div class="section-item" data-section="intervals-4">指板上的音程</div>
+                </div>
+            </div>
+
+            <div class="chapter" data-chapter="chords">
+                <div class="chapter-title">
+                    <span class="chapter-icon">♫</span>
+                    <span>和弦基础</span>
+                </div>
+                <div class="sections">
+                    <div class="section-item" data-section="chords-1">三和弦</div>
+                    <div class="section-item" data-section="chords-2">七和弦</div>
+                    <div class="section-item" data-section="chords-3">常用和弦指法</div>
+                </div>
+            </div>
+
+            <div class="chapter" data-chapter="scales">
+                <div class="chapter-title">
+                    <span class="chapter-icon">♬</span>
+                    <span>音阶基础</span>
+                </div>
+                <div class="sections">
+                    <div class="section-item" data-section="scales-1">大调音阶</div>
+                    <div class="section-item" data-section="scales-2">小调音阶</div>
+                    <div class="section-item" data-section="scales-3">五声音阶</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-area" id="contentArea">
+            <!-- 内容将通过 JS 动态加载 -->
+        </main>
+    </div>
+
+    <script src="乐理知识.js"></script>
+</body>
+</html>

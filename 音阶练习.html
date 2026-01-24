@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Scales | 吉他音阶练习</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #F4F1EA;
+            --ink-color: #2B2B2B;
+            --gold-accent: #C5A059;
+            --gold-dim: #D4C5A5;
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Cormorant Garamond', serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--ink-color);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .frame-border {
+            position: fixed;
+            top: 20px; bottom: 20px; left: 20px; right: 20px;
+            border: 2px solid var(--gold-accent);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .frame-border::after {
+            content: '';
+            position: absolute;
+            top: 4px; bottom: 4px; left: 4px; right: 4px;
+            border: 1px solid var(--gold-dim);
+        }
+
+        .back-link {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--gold-accent);
+            text-decoration: none;
+            border: 1px solid var(--gold-accent);
+            padding: 8px 20px;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        .back-link:hover {
+            background: var(--ink-color);
+            color: var(--bg-color);
+        }
+
+        .maestro-container {
+            z-index: 1;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .control-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+
+        .mode-selectors {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        select {
+            appearance: none;
+            background-color: transparent;
+            border: 1px solid var(--gold-accent);
+            color: var(--ink-color);
+            padding: 8px 15px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            min-width: 120px;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A059' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 12px;
+            padding-right: 25px;
+        }
+
+        select:focus {
+            outline: none;
+            background-color: rgba(197, 160, 89, 0.1);
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--gold-accent);
+        }
+
+        .mode-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mode-option input[type="radio"] {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--gold-accent);
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .mode-option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: var(--ink-color);
+            border-radius: 50%;
+        }
+
+        .stage {
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        #learnState, #practiceState {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #learnState.active, #practiceState.active {
+            display: flex;
+        }
+
+        .scale-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            letter-spacing: 0.15em;
+            color: var(--ink-color);
+            margin-bottom: 10px;
+        }
+
+        .scale-subtitle {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--gold-accent);
+            margin-bottom: 20px;
+        }
+
+        .fretboard-container {
+            width: 100%;
+            max-width: 600px;
+            height: 220px;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .fretboard {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #F9F7F2 0%, #EFEBE0 100%);
+            border: 1px solid var(--gold-dim);
+            border-radius: 4px;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 0;
+            margin-left: 30px;
+            width: calc(100% - 30px);
+        }
+
+        .fret-wires {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            pointer-events: none;
+        }
+
+        .fret-wire {
+            flex: 1;
+            border-right: 2px solid var(--gold-accent);
+            position: relative;
+        }
+
+        .fret-wire::after {
+            content: attr(data-fret);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            color: var(--gold-accent);
+        }
+
+        .nut {
+            position: absolute;
+            left: -5px;
+            top: 0; bottom: 0;
+            width: 5px;
+            background-color: var(--ink-color);
+            z-index: 2;
+        }
+
+        .string-line {
+            position: relative;
+            width: 100%;
+            background-color: var(--ink-color);
+            opacity: 0.7;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .s1 { height: 1px; }
+        .s2 { height: 1.5px; }
+        .s3 { height: 2px; }
+        .s4 { height: 2.5px; }
+        .s5 { height: 3px; }
+        .s6 { height: 4px; }
+
+        .string-label {
+            position: absolute;
+            left: -25px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-style: italic;
+            color: var(--gold-accent);
+            transform: translateY(-50%);
+        }
+
+        .note-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            transition: all 0.15s ease;
+        }
+
+        .note-dot.root {
+            background: var(--gold-accent);
+            border: 3px solid var(--gold-accent);
+            box-shadow: 0 0 15px var(--gold-accent);
+        }
+
+        .note-dot.scale {
+            background: rgba(43, 43, 43, 0.3);
+            border: 2px solid var(--gold-dim);
+        }
+
+        .note-dot.current {
+            background: var(--ink-color);
+            border: 3px solid var(--gold-accent);
+            box-shadow: 0 0 20px var(--gold-accent);
+            transform: translate(-50%, -50%) scale(1.3);
+        }
+
+        .note-info {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .main-info-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 20px;
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--ink-color);
+            line-height: 1;
+        }
+
+        .info-group {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .label-cn {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--gold-accent);
+        }
+
+        .divider {
+            color: var(--gold-dim);
+            font-weight: 300;
+        }
+
+        .note-name-sub {
+            margin-top: 10px;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--gold-accent);
+        }
+
+        .scale-formula {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            border: 1px solid var(--gold-dim);
+            margin: 20px 0;
+        }
+
+        .formula-title {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            color: var(--gold-accent);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .formula-content {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            color: var(--ink-color);
+            line-height: 1.8;
+        }
+
+        .practice-tips {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            border: 1px solid var(--gold-dim);
+            margin: 20px 0;
+        }
+
+        .tips-title {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            color: var(--gold-accent);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .tips-list {
+            text-align: left;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--ink-color);
+            line-height: 1.8;
+        }
+
+        .tips-list li {
+            margin-bottom: 8px;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .direction-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .direction-label {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--gold-accent);
+            font-style: italic;
+        }
+
+        .bpm-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-family: var(--font-display);
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 200px;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: var(--ink-color);
+            border: 2px solid var(--gold-accent);
+            cursor: pointer;
+            margin-top: -7px;
+            transition: box-shadow 0.2s;
+        }
+
+        input[type=range]:active::-webkit-slider-thumb {
+            box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.3);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 2px;
+            background: var(--gold-dim);
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--ink-color);
+            color: var(--ink-color);
+            padding: 12px 40px;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--ink-color);
+            color: var(--bg-color);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .status-text {
+            font-size: 0.9rem;
+            font-style: italic;
+            opacity: 0.6;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 15px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--gold-accent);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.root {
+            background: var(--gold-accent);
+            border: 2px solid var(--gold-accent);
+        }
+
+        .legend-dot.scale {
+            background: rgba(43, 43, 43, 0.3);
+            border: 2px solid var(--gold-dim);
+        }
+    </style>
+    <script src="auth-check.js"></script>
+</head>
+<body>
+
+    <div class="frame-border"></div>
+    <a href="index.html" class="back-link">← BACK</a>
+
+    <div class="maestro-container">
+        <h1>音阶练习</h1>
+
+        <div class="control-panel">
+            <div class="mode-selectors">
+                <select id="scaleTypeSelect">
+                    <option value="major">大调音阶 Major</option>
+                    <option value="minor">小调音阶 Minor</option>
+                    <option value="pentatonic_major">大调五声 Pentatonic Major</option>
+                    <option value="pentatonic_minor">小调五声 Pentatonic Minor</option>
+                </select>
+
+                <select id="keySelect">
+                    <option value="C">C 调</option>
+                    <option value="C#">C# 调</option>
+                    <option value="D">D 调</option>
+                    <option value="D#">D# 调</option>
+                    <option value="E">E 调</option>
+                    <option value="F">F 调</option>
+                    <option value="F#">F# 调</option>
+                    <option value="G">G 调</option>
+                    <option value="G#">G# 调</option>
+                    <option value="A">A 调</option>
+                    <option value="A#">A# 调</option>
+                    <option value="B">B 调</option>
+                </select>
+
+                <select id="positionSelect">
+                    <option value="1">把位 1</option>
+                    <option value="2">把位 2</option>
+                    <option value="3">把位 3</option>
+                    <option value="4">把位 4</option>
+                    <option value="5">把位 5</option>
+                </select>
+            </div>
+
+            <div class="mode-toggle">
+                <label class="mode-option">
+                    <input type="radio" name="mode" value="learn" checked>
+                    <span>学习模式</span>
+                </label>
+                <label class="mode-option">
+                    <input type="radio" name="mode" value="practice">
+                    <span>练习模式</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="stage">
+            <div id="learnState" class="active">
+                <div class="scale-title" id="learnScaleTitle">C 大调音阶 - 把位 1</div>
+                <div class="scale-subtitle" id="learnScaleSubtitle">指型：C Shape</div>
+
+                <div class="fretboard-container">
+                    <div class="fretboard" id="learnFretboard">
+                        <div class="nut"></div>
+                        <div class="fret-wires" id="learnFretWires"></div>
+                        <div class="string-line s1"><span class="string-label">e</span></div>
+                        <div class="string-line s2"><span class="string-label">B</span></div>
+                        <div class="string-line s3"><span class="string-label">G</span></div>
+                        <div class="string-line s4"><span class="string-label">D</span></div>
+                        <div class="string-line s5"><span class="string-label">A</span></div>
+                        <div class="string-line s6"><span class="string-label">E</span></div>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-dot root"></div>
+                        <span>根音</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot scale"></div>
+                        <span>音阶音</span>
+                    </div>
+                </div>
+
+                <div class="scale-formula">
+                    <div class="formula-title">音阶公式</div>
+                    <div class="formula-content" id="scaleFormula"></div>
+                </div>
+
+                <div class="practice-tips">
+                    <div class="tips-title">练习提示</div>
+                    <ul class="tips-list" id="practiceTips"></ul>
+                </div>
+
+                <button class="btn" id="switchToPracticeBtn">切换到练习模式 →</button>
+            </div>
+
+            <div id="practiceState">
+                <div class="scale-title" id="practiceScaleTitle">C 大调音阶 - 把位 1</div>
+                <div class="scale-subtitle" id="practiceScaleSubtitle">指型：C Shape</div>
+
+                <div class="fretboard-container">
+                    <div class="fretboard" id="practiceFretboard">
+                        <div class="nut"></div>
+                        <div class="fret-wires" id="practiceFretWires"></div>
+                        <div class="string-line s1"><span class="string-label">e</span></div>
+                        <div class="string-line s2"><span class="string-label">B</span></div>
+                        <div class="string-line s3"><span class="string-label">G</span></div>
+                        <div class="string-line s4"><span class="string-label">D</span></div>
+                        <div class="string-line s5"><span class="string-label">A</span></div>
+                        <div class="string-line s6"><span class="string-label">E</span></div>
+                    </div>
+                </div>
+
+                <div class="note-info">
+                    <div class="main-info-row">
+                        <div class="info-group">
+                            <span id="currentString">6</span>
+                            <span class="label-cn">弦</span>
+                        </div>
+                        <span class="divider">/</span>
+                        <div class="info-group">
+                            <span id="currentFret">3</span>
+                            <span class="label-cn">品</span>
+                        </div>
+                    </div>
+                    <div class="note-name-sub">
+                        音名：<span id="currentNote">C</span> | 
+                        音程：<span id="currentInterval">根音</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <div class="direction-selector">
+                        <span class="direction-label">方向：</span>
+                        <select id="directionSelect">
+                            <option value="asc">上行</option>
+                            <option value="desc">下行</option>
+                            <option value="loop">循环</option>
+                        </select>
+                    </div>
+
+                    <div class="bpm-wrapper">
+                        <span style="font-size: 0.8rem; letter-spacing: 0.1em;">慢</span>
+                        <input type="range" id="bpmSlider" min="40" max="160" value="60">
+                        <span style="font-size: 0.8rem; letter-spacing: 0.1em;">快</span>
+                    </div>
+                    <div class="status-text">速度：<span id="bpmDisplay">60</span> BPM</div>
+
+                    <button class="btn" id="toggleBtn">开始</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="音阶练习.js"></script>
+</body>
+</html>

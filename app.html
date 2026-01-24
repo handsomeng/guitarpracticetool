@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Guitar Studio | 吉他练习工作室</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #F4F1EA;
+            --ink-color: #2B2B2B;
+            --gold-accent: #C5A059;
+            --gold-dim: #D4C5A5;
+            
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Cormorant Garamond', serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--ink-color);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .frame-border {
+            position: fixed;
+            top: 20px; bottom: 20px; left: 20px; right: 20px;
+            border: 2px solid var(--gold-accent);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .frame-border::after {
+            content: '';
+            position: absolute;
+            top: 4px; bottom: 4px; left: 4px; right: 4px;
+            border: 1px solid var(--gold-dim);
+        }
+
+        .container {
+            z-index: 1;
+            text-align: center;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 2.5rem;
+            letter-spacing: 0.2em;
+            color: var(--gold-accent);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--ink-color);
+            opacity: 0.7;
+            margin-bottom: 3rem;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+
+        .module-card {
+            background: transparent;
+            border: 1px solid var(--gold-accent);
+            padding: 40px 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+            display: block;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 4px; bottom: 4px; left: 4px; right: 4px;
+            border: 1px solid var(--gold-dim);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .module-card:hover {
+            background: var(--ink-color);
+            transform: translateY(-5px);
+        }
+
+        .module-card:hover::before {
+            opacity: 1;
+        }
+
+        .module-card:hover .module-title,
+        .module-card:hover .module-desc {
+            color: var(--bg-color);
+        }
+
+        .module-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 0.15em;
+            color: var(--ink-color);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .module-desc {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--gold-accent);
+            line-height: 1.6;
+            transition: color 0.3s;
+        }
+
+        .coming-soon {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .coming-soon:hover {
+            background: transparent;
+            transform: none;
+        }
+
+        .coming-soon .module-title::after {
+            content: ' (Soon)';
+            font-size: 0.7rem;
+            opacity: 0.6;
+        }
+
+        footer {
+            margin-top: 3rem;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--gold-accent);
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="frame-border"></div>
+
+    <div class="container">
+        <h1>Guitar Studio</h1>
+        <p class="subtitle">Classical Practice Modules</p>
+
+        <div class="modules-grid">
+            <a href="爬格子小工具.html" class="module-card">
+                <div class="module-title">Chromatic</div>
+                <div class="module-desc">爬格子练习<br>Finger Independence & Dexterity</div>
+            </a>
+
+            <a href="和弦练习.html" class="module-card">
+                <div class="module-title">Chords</div>
+                <div class="module-desc">和弦转换练习<br>Chord Transitions & Memory</div>
+            </a>
+
+            <a href="节奏训练.html" class="module-card">
+                <div class="module-title">Rhythm</div>
+                <div class="module-desc">节奏训练<br>Timing & Strumming Patterns</div>
+            </a>
+
+            <a href="音阶练习.html" class="module-card">
+                <div class="module-title">Scales</div>
+                <div class="module-desc">音阶练习<br>Major & Minor Scales</div>
+            </a>
+
+            <a href="乐理知识.html" class="module-card">
+                <div class="module-title">Theory</div>
+                <div class="module-desc">乐理知识<br>Music Theory Fundamentals</div>
+            </a>
+
+            <div class="module-card coming-soon">
+                <div class="module-title">Arpeggios</div>
+                <div class="module-desc">琶音练习<br>Fingerpicking Patterns</div>
+            </div>
+
+            <div class="module-card coming-soon">
+                <div class="module-title">Ear Training</div>
+                <div class="module-desc">听力训练<br>Interval Recognition</div>
+            </div>
+        </div>
+
+        <footer>Practice with Patience & Precision</footer>
+    </div>
+
+    <script src="auth-check.js"></script>
+
+</body>
+</html>

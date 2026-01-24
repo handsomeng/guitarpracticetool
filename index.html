@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Classical Guitar Studio | 吉他练习工作室</title>
+    <title>Classical Guitar Studio | 专业吉他练习平台</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -14,7 +14,6 @@
             --ink-color: #2B2B2B;
             --gold-accent: #C5A059;
             --gold-dim: #D4C5A5;
-            
             --font-display: 'Cinzel', serif;
             --font-body: 'Cormorant Garamond', serif;
         }
@@ -25,12 +24,60 @@
             background-color: var(--bg-color);
             color: var(--ink-color);
             font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(244, 241, 234, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gold-dim);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+        }
+
+        .nav-cta {
+            background: var(--ink-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 12px 30px;
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-accent);
+            transform: translateY(-2px);
+        }
+
+        /* Hero 区 */
+        .hero {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 40px 20px;
+            text-align: center;
+            padding: 100px 40px 60px;
+            position: relative;
         }
 
         .frame-border {
@@ -47,115 +94,462 @@
             border: 1px solid var(--gold-dim);
         }
 
-        .container {
-            z-index: 1;
-            text-align: center;
-            width: 100%;
-            max-width: 900px;
-        }
-
-        h1 {
+        .hero-title {
             font-family: var(--font-display);
             font-weight: 700;
+            font-size: 4rem;
+            letter-spacing: 0.2em;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--ink-color);
+            opacity: 0.8;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-desc {
+            font-family: var(--font-body);
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--ink-color);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background: var(--ink-color);
+            color: var(--bg-color);
+            border: 2px solid var(--ink-color);
+            padding: 18px 50px;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--gold-accent);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            border-color: var(--gold-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(197, 160, 89, 0.4);
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--ink-color);
+            border: 2px solid var(--ink-color);
+            padding: 18px 50px;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--ink-color);
+            transition: left 0.4s;
+        }
+
+        .btn-secondary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary:hover {
+            color: var(--bg-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(43, 43, 43, 0.3);
+        }
+
+        .btn-secondary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 功能区 */
+        .features {
+            padding: 100px 40px;
+            background: linear-gradient(to bottom, var(--bg-color) 0%, rgba(212, 197, 165, 0.1) 100%);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
             font-size: 2.5rem;
             letter-spacing: 0.2em;
             color: var(--gold-accent);
-            margin-bottom: 0.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
             text-transform: uppercase;
         }
 
-        .subtitle {
+        .section-subtitle {
             font-family: var(--font-body);
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-style: italic;
             color: var(--ink-color);
+            text-align: center;
             opacity: 0.7;
-            margin-bottom: 3rem;
+            margin-bottom: 4rem;
         }
 
-        .modules-grid {
+        .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        .module-card {
-            background: transparent;
-            border: 1px solid var(--gold-accent);
-            padding: 40px 30px;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        .feature-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            padding: 50px 40px;
             position: relative;
-            text-decoration: none;
-            display: block;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
         }
 
-        .module-card::before {
+        .feature-card::before {
             content: '';
             position: absolute;
-            top: 4px; bottom: 4px; left: 4px; right: 4px;
-            border: 1px solid var(--gold-dim);
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(197, 160, 89, 0.05) 0%, transparent 50%);
             opacity: 0;
-            transition: opacity 0.3s;
+            transition: opacity 0.4s;
         }
 
-        .module-card:hover {
-            background: var(--ink-color);
-            transform: translateY(-5px);
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(197, 160, 89, 0.2);
+            border-color: var(--gold-accent);
+            background: rgba(255, 255, 255, 0.6);
         }
 
-        .module-card:hover::before {
+        .feature-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .feature-card:hover::after {
             opacity: 1;
         }
 
-        .module-card:hover .module-title,
-        .module-card:hover .module-desc {
-            color: var(--bg-color);
+        .feature-icon {
+            font-size: 3.5rem;
+            color: var(--gold-accent);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: all 0.4s;
+            filter: drop-shadow(0 4px 8px rgba(197, 160, 89, 0.3));
         }
 
-        .module-title {
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            filter: drop-shadow(0 8px 16px rgba(197, 160, 89, 0.4));
+        }
+
+        .feature-title {
             font-family: var(--font-display);
-            font-size: 1.5rem;
-            letter-spacing: 0.15em;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
             color: var(--ink-color);
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
             text-transform: uppercase;
             transition: color 0.3s;
         }
 
-        .module-desc {
+        .feature-card:hover .feature-title {
+            color: var(--gold-accent);
+        }
+
+        .feature-desc {
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--ink-color);
+            opacity: 0.85;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover .feature-desc {
+            opacity: 1;
+        }
+
+        /* 定价区 */
+        .pricing {
+            padding: 100px 40px;
+            background: var(--bg-color);
+        }
+
+        .pricing-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--gold-accent);
+            padding: 60px 50px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(197, 160, 89, 0.15);
+            transition: all 0.4s;
+        }
+
+        .pricing-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 40px 100px rgba(197, 160, 89, 0.25);
+        }
+
+        .pricing-container::before {
+            content: '';
+            position: absolute;
+            top: 8px; bottom: 8px; left: 8px; right: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--gold-accent) 0%, #D4A574 100%);
+            color: var(--bg-color);
+            padding: 10px 35px;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(197, 160, 89, 0.4);
+        }
+
+        .pricing-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            color: var(--ink-color);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .price-original {
+            font-family: var(--font-body);
+            font-size: 1.4rem;
+            color: var(--ink-color);
+            opacity: 0.4;
+            text-decoration: line-through;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-current {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 12px rgba(197, 160, 89, 0.3);
+            letter-spacing: 0.05em;
+        }
+
+        .price-current span {
+            font-size: 2.2rem;
+            font-weight: 400;
+        }
+
+        .price-period {
+            font-family: var(--font-body);
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--ink-color);
+            opacity: 0.65;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            font-family: var(--font-body);
+            font-size: 1.08rem;
+            line-height: 2.2;
+            color: var(--ink-color);
+            padding-left: 35px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .pricing-features li:hover {
+            color: var(--gold-accent);
+            transform: translateX(5px);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold-accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* CTA 区 */
+        .cta {
+            padding: 100px 40px;
+            background: linear-gradient(to bottom, rgba(212, 197, 165, 0.1) 0%, var(--bg-color) 100%);
+            text-align: center;
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            letter-spacing: 0.2em;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .cta-subtitle {
+            font-family: var(--font-body);
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--ink-color);
+            opacity: 0.8;
+            margin-bottom: 3rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid var(--gold-dim);
+        }
+
+        .footer-text {
             font-family: var(--font-body);
             font-size: 1rem;
             font-style: italic;
             color: var(--gold-accent);
-            line-height: 1.6;
-            transition: color 0.3s;
-        }
-
-        .coming-soon {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .coming-soon:hover {
-            background: transparent;
-            transform: none;
-        }
-
-        .coming-soon .module-title::after {
-            content: ' (Soon)';
-            font-size: 0.7rem;
             opacity: 0.6;
         }
 
-        footer {
-            margin-top: 3rem;
-            font-family: var(--font-body);
-            font-size: 0.9rem;
-            font-style: italic;
-            color: var(--gold-accent);
-            opacity: 0.6;
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .hero-desc {
+                font-size: 1.1rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
@@ -163,44 +557,114 @@
 
     <div class="frame-border"></div>
 
-    <div class="container">
-        <h1>Guitar Studio</h1>
-        <p class="subtitle">Classical Practice Modules</p>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">Guitar Studio</div>
+        <button class="nav-cta" onclick="scrollToSection('pricing')">立即订阅</button>
+    </nav>
 
-        <div class="modules-grid">
-            <a href="爬格子小工具.html" class="module-card">
-                <div class="module-title">Chromatic</div>
-                <div class="module-desc">爬格子练习<br>Finger Independence & Dexterity</div>
-            </a>
+    <!-- Hero 区 -->
+    <section class="hero">
+        <h1 class="hero-title">Guitar Studio</h1>
+        <p class="hero-subtitle">Classical Practice Platform</p>
+        <p class="hero-desc">
+            专为吉他学习者打造的古典练习平台。从基础技巧到乐理知识，从和弦转换到音阶练习，系统化提升你的演奏水平。
+        </p>
+        <div class="hero-cta">
+            <a href="#pricing" class="btn-primary" onclick="scrollToSection('pricing')">开始订阅</a>
+            <a href="redeem.html" class="btn-secondary">免费体验</a>
+        </div>
+    </section>
 
-            <a href="和弦练习.html" class="module-card">
-                <div class="module-title">Chords</div>
-                <div class="module-desc">和弦转换练习<br>Chord Transitions & Memory</div>
-            </a>
-
-            <a href="节奏训练.html" class="module-card">
-                <div class="module-title">Rhythm</div>
-                <div class="module-desc">节奏训练<br>Timing & Strumming Patterns</div>
-            </a>
-
-            <div class="module-card coming-soon">
-                <div class="module-title">Scales</div>
-                <div class="module-desc">音阶练习<br>Major & Minor Scales</div>
+    <!-- 功能区 -->
+    <section class="features" id="features">
+        <h2 class="section-title">Features</h2>
+        <p class="section-subtitle">六大核心练习模块</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">♪</div>
+                <h3 class="feature-title">Chromatic</h3>
+                <p class="feature-desc">爬格子练习，提升手指独立性与灵活度。多种模式，自定义速度，科学训练指法基础。</p>
             </div>
 
-            <div class="module-card coming-soon">
-                <div class="module-title">Arpeggios</div>
-                <div class="module-desc">琶音练习<br>Fingerpicking Patterns</div>
+            <div class="feature-card">
+                <div class="feature-icon">♫</div>
+                <h3 class="feature-title">Chords</h3>
+                <p class="feature-desc">和弦转换练习，掌握常用和弦进行。从基础到进阶，可视化指法图，流畅切换和弦。</p>
             </div>
 
-            <div class="module-card coming-soon">
-                <div class="module-title">Ear Training</div>
-                <div class="module-desc">听力训练<br>Interval Recognition</div>
+            <div class="feature-card">
+                <div class="feature-icon">♬</div>
+                <h3 class="feature-title">Rhythm</h3>
+                <p class="feature-desc">节奏训练，培养稳定节拍感。6 种预设节奏型，可视化节拍器，精准扫弦提示。</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">♭</div>
+                <h3 class="feature-title">Scales</h3>
+                <p class="feature-desc">音阶练习，掌握大调小调五声音阶。CAGED 系统，5 个把位指型，全面覆盖指板。</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">♮</div>
+                <h3 class="feature-title">Theory</h3>
+                <p class="feature-desc">乐理知识，系统学习音乐理论。从音符音程到和弦音阶，图文并茂，深入浅出。</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">♯</div>
+                <h3 class="feature-title">More</h3>
+                <p class="feature-desc">更多功能持续开发中。琶音练习、听力训练等模块即将上线，敬请期待。</p>
             </div>
         </div>
+    </section>
 
-        <footer>Practice with Patience & Precision</footer>
-    </div>
+    <!-- 定价区 -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Pricing</h2>
+        <p class="section-subtitle">限时优惠</p>
+        
+        <div class="pricing-container">
+            <div class="pricing-badge">限时优惠</div>
+            <h3 class="pricing-title">年度会员</h3>
+            <div class="price-original">¥99 / 年</div>
+            <div class="price-current"><span>¥</span>39</div>
+            <div class="price-period">首年特惠价</div>
+            
+            <ul class="pricing-features">
+                <li>解锁全部 6 大练习模块</li>
+                <li>无限制使用所有功能</li>
+                <li>持续更新新功能</li>
+                <li>优先体验新模块</li>
+                <li>专属练习数据统计</li>
+                <li>一年内免费升级</li>
+            </ul>
+            
+            <a href="#" class="btn-primary" onclick="alert('支付功能开发中，敬请期待！')">立即订阅</a>
+        </div>
+    </section>
+
+    <!-- CTA 区 -->
+    <section class="cta">
+        <h2 class="cta-title">Start Today</h2>
+        <p class="cta-subtitle">开始你的吉他进阶之旅</p>
+        <a href="redeem.html" class="btn-primary">免费体验</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">Practice with Patience & Precision</p>
+    </footer>
+
+    <script>
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
 
 </body>
 </html>
