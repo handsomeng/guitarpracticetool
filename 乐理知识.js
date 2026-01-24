@@ -790,10 +790,11 @@ const allSections = [];
 // 初始化
 document.addEventListener('DOMContentLoaded', () => {
     initializeNavigation();
+    initializeMobileNavigation();
     loadDefaultSection();
 });
 
-// 初始化导航
+// 初始化桌面端导航
 function initializeNavigation() {
     // 章节点击事件
     document.querySelectorAll('.chapter-title').forEach(title => {
@@ -922,4 +923,107 @@ function navigateSection(direction) {
             }
         });
     }
+}
+
+
+// 移动端导航逻辑
+let currentMobileChapter = null;
+let currentMobileSections = [];
+let currentMobileSectionIndex = 0;
+
+function initializeMobileNavigation() {
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileContent = document.getElementById('mobileContent');
+    const mobileBackBtn = document.getElementById('mobileBackBtn');
+    const mobileSectionNav = document.getElementById('mobileSectionNav');
+    const mobileContentArea = document.getElementById('mobileContentArea');
+
+    // 章节卡片点击
+    document.querySelectorAll('.mobile-chapter-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const chapterKey = card.dataset.mobileChapter;
+            showMobileChapter(chapterKey);
+        });
+    });
+
+    // 返回按钮
+    mobileBackBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        mobileNav.style.display = 'block';
+        mobileContent.classList.remove('active');
+        window.scrollTo(0, 0);
+    });
+}
+
+function showMobileChapter(chapterKey) {
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileContent = document.getElementById('mobileContent');
+    const mobileSectionNav = document.getElementById('mobileSectionNav');
+    const mobileContentArea = document.getElementById('mobileContentArea');
+
+    currentMobileChapter = chapterKey;
+
+    // 获取该章节的所有小节
+    const chapterSections = {
+        'notes': ['notes-1', 'notes-2', 'notes-3'],
+        'intervals': ['intervals-1', 'intervals-2', 'intervals-3', 'intervals-4'],
+        'chords': ['chords-1', 'chords-2', 'chords-3'],
+        'scales': ['scales-1', 'scales-2', 'scales-3']
+    };
+
+    currentMobileSections = chapterSections[chapterKey] || [];
+    currentMobileSectionIndex = 0;
+
+    // 生成小节导航按钮
+    mobileSectionNav.innerHTML = currentMobileSections.map((sectionId, index) => {
+        const sectionData = THEORY_CONTENT[sectionId];
+        const sectionNumber = sectionId.split('-')[1];
+        return `<button class="mobile-section-btn ${index === 0 ? 'active' : ''}" data-mobile-section="${sectionId}">
+            ${sectionNumber}
+        </button>`;
+    }).join('');
+
+    // 小节按钮点击事件
+    mobileSectionNav.querySelectorAll('.mobile-section-btn').forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+            currentMobileSectionIndex = index;
+            loadMobileSection(btn.dataset.mobileSection);
+            
+            // 更新按钮状态
+            mobileSectionNav.querySelectorAll('.mobile-section-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+        });
+    });
+
+    // 加载第一个小节
+    loadMobileSection(currentMobileSections[0]);
+
+    // 切换页面
+    mobileNav.style.display = 'none';
+    mobileContent.classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+function loadMobileSection(sectionId) {
+    const mobileContentArea = document.getElementById('mobileContentArea');
+    const sectionData = THEORY_CONTENT[sectionId];
+
+    if (!sectionData) {
+        mobileContentArea.innerHTML = '<p>内容加载失败</p>';
+        return;
+    }
+
+    mobileContentArea.innerHTML = `
+        <div class="content-header">
+            <h2 class="content-title">${sectionData.title}</h2>
+            <p class="content-subtitle">${sectionData.subtitle}</p>
+        </div>
+        <div class="content-body">
+            ${sectionData.content}
+        </div>
+    `;
+
+    window.scrollTo(0, 0);
 }
