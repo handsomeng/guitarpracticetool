@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-01-25 01:50
+- 完成所有页面移动端适配（@media max-width: 768px）
+- app.html：卡片单列布局，字体缩小
+- 爬格子/和弦/音阶/节奏：控件纵向排列，按钮全宽，指板缩放
+- 所有页面：返回按钮位置调整，字体大小优化
+
 ## 2026-01-25 01:35
 - 重命名文件：index.html → app.html，landing.html → index.html
 - 创建兑换码验证页面 redeem.html，验证码为 handsomeng

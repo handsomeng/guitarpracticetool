@@ -157,6 +157,40 @@
             color: var(--gold-accent);
             opacity: 0.6;
         }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .module-card {
+                padding: 30px 20px;
+            }
+            
+            .module-title {
+                font-size: 1.2rem;
+            }
+            
+            .module-desc {
+                font-size: 0.9rem;
+            }
+            
+            .frame-border {
+                top: 10px;
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+            }
+        }
     </style>
 </head>
 <body>

@@ -518,6 +518,15 @@
             background: rgba(43, 43, 43, 0.3);
             border: 2px solid var(--gold-dim);
         }
+
+        @media (max-width: 768px) {
+            .controls { flex-direction: column; gap: 15px; }
+            .control-group { width: 100%; }
+            select, button { width: 100%; font-size: 0.9rem; }
+            .fretboard-container { transform: scale(0.7); }
+            .info-panel { font-size: 0.85rem; padding: 15px; }
+            .back-link { top: 10px; left: 10px; font-size: 0.8rem; padding: 6px 15px; }
+        }
     </style>
     <script src="auth-check.js"></script>
 </head>
